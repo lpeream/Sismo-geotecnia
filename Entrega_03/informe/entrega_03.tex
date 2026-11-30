@@ -662,15 +662,15 @@ Darendeli se mantiene como caso de sensibilidad.
 
 La metodología es un método iterativo propuesto por \textcite{zeevaert1983}:
 el depósito se trata como una viga de cortante sobre roca y, con las
-propiedades dinámicas halladas antes, se obtienen el periodo de cada modo y la
+propiedades dinámicas halladas antes, se obtienen el periodo de vibración y la
 variación de los desplazamientos $\delta$ y de los esfuerzos cortantes $\tau$
-con la profundidad. Los cálculos están en las hojas ``ZEEVAERT Modo 1'' y
-``ZEEVAERT Modo 2'' del libro de Excel, que son iguales y solo cambian el
-número del modo $n$.
+con la profundidad. Los cálculos están en la hoja ``ZEEVAERT Modo 2'' del
+libro de Excel.
 
 \begin{enumerate}\setlength{\itemsep}{2pt}
-    \item Se calcula el periodo de vibración del modo $n$ en función de los
-    espesores y de las velocidades de onda cortante de los estratos:
+    \item Se calcula el periodo de vibración en función de los espesores y de
+    las velocidades de onda cortante de los estratos. Como el perfil tiene dos
+    estratos, se usa $n=2$:
     \begin{equation}
         T_n=\frac{4}{2n-1}\sum\frac{d_i}{V_{si}}
     \end{equation}
@@ -726,8 +726,7 @@ número del modo $n$.
     \item Coeficiente de amplificación para periodos cortos: $F_a=1.3$
     (Tabla A.2.4-3 de la NSR-10, perfil D, interpolado entre 1.4 para
     $A_a=0.2$ y 1.2 para $A_a=0.3$).
-    \item $g=9.81$ m/s$^2$. Como el perfil tiene dos estratos, se calculan los
-    modos 1 y 2.
+    \item $g=9.81$ m/s$^2$ y $n=2$ (dos estratos).
     \item $V_s$ del down hole y $\gamma_h$ promedio de las muestras
     (Tabla~\ref{tab:perfil}); $\rho=\gamma_h/g$ y $G_0=\rho V_s^2$.
 \end{itemize}
@@ -737,21 +736,13 @@ número del modo $n$.
 \customtablecaption{Tabla 14}{Datos por estrato y constantes de los subestratos.}
 \label{tab:zeevaertDatos}
 \scriptsize\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
 \hline
-\multirow{2}{*}{\thead{Estrato}} & \multirow{2}{*}{\thead{Prof.\\(m)}} & \multirow{2}{*}{\thead{$\gamma_h$\\(kN/m$^3$)}} & \multirow{2}{*}{\thead{$V_s$\\(m/s)}} & \multirow{2}{*}{\thead{$\rho$\\(kN·s$^2$/m$^4$)}} & \multirow{2}{*}{\thead{$G_0$\\(kPa)}} & \multirow{2}{*}{\thead{Modo}} & \multicolumn{4}{c|}{\thead{Constantes ($d_i=1$ m)}} \\
-\cline{8-11}
- & & & & & & & \thead{$N_i$} & \thead{$A_i$} & \thead{$B_i$ (m/kPa)} & \thead{$C_i$ (kPa/m)} \\
+\thead{Estrato} & \thead{Prof.\\(m)} & \thead{$\gamma_h$\\(kN/m$^3$)} & \thead{$V_s$\\(m/s)} & \thead{$\rho$\\(kN·s$^2$/m$^4$)} & \thead{$G_0$\\(kPa)} & \thead{$N_i$} & \thead{$A_i$} & \thead{$B_i$\\(m/kPa)} & \thead{$C_i$\\(kPa/m)} \\
 \hline
-\multirow{2}{*}{1} & \multirow{2}{*}{0 -- 15} & \multirow{2}{*}{18.6} & \multirow{2}{*}{150} & \multirow{2}{*}{1.896} & \multirow{2}{*}{42\,661} & 1 & 0.00203 & 0.9960 & $2.34\times10^{-5}$ & 172.9 \\
-\cline{7-11}
- & & & & & & 2 & 0.01429 & 0.9718 & $2.31\times10^{-5}$ & 1\,219 \\
-\hline
-\multirow{2}{*}{2} & \multirow{2}{*}{15 -- 30} & \multirow{2}{*}{18.7} & \multirow{2}{*}{385} & \multirow{2}{*}{1.906} & \multirow{2}{*}{282\,549} & 1 & 0.00031 & 0.9994 & $3.54\times10^{-6}$ & 173.8 \\
-\cline{7-11}
- & & & & & & 2 & 0.00217 & 0.9957 & $3.53\times10^{-6}$ & 1\,226 \\
-\hline
+1 & 0 -- 15 & 18.6 & 150 & 1.896 & 42\,661 & 0.01429 & 0.9718 & $2.31\times10^{-5}$ & 1\,219 \\ \hline
+2 & 15 -- 30 & 18.7 & 385 & 1.906 & 282\,549 & 0.00217 & 0.9957 & $3.53\times10^{-6}$ & 1\,226 \\ \hline
 \end{tabular}
 \end{table}
 
@@ -761,18 +752,16 @@ número del modo $n$.
 \label{tab:zeevaertSecante}
 \footnotesize
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|c|c|c|c|c|c|c|}
+\begin{tabular}{|c|c|c|c|c|}
 \hline
-\multirow{2}{*}{\thead{Iteración $k$}} & \multicolumn{3}{c|}{\thead{Modo 1}} & \multicolumn{3}{c|}{\thead{Modo 2}} \\
-\cline{2-7}
- & \thead{$T_k$ (s)} & \thead{$\omega_k$ (rad/s)} & \thead{$\delta_{30}/\delta_0$} & \thead{$T_k$ (s)} & \thead{$\omega_k$ (rad/s)} & \thead{$\delta_{30}/\delta_0$} \\
+\thead{Iteración $k$} & \thead{$T_k$ (s)} & \thead{$\omega_k$ (rad/s)} & \thead{$\delta_{30}/\delta_0$} & \thead{$|T_k-T_{k-1}|$ (s)} \\
 \hline
-0 (ec. 1) & 0.5558 & 11.30 & 0.237 & 0.1853 & 33.91 & $-0.153$ \\ \hline
-1 & 0.5003 & 12.56 & 0.101 & 0.1668 & 37.68 & 0.135 \\ \hline
-2 & 0.4591 & 13.69 & $-0.019$ & 0.1754 & 35.82 & $-0.003$ \\ \hline
-3 & 0.4657 & 13.49 & $1.2\times10^{-3}$ & 0.1752 & 35.86 & $-1.6\times10^{-5}$ \\ \hline
-4 & 0.4653 & 13.50 & $1.2\times10^{-5}$ & 0.1752 & 35.86 & $6.4\times10^{-9}$ \\ \hline
-5 & 0.4653 & 13.50 & $-8.2\times10^{-9}$ & 0.1752 & 35.86 & $-1.3\times10^{-14}$ \\ \hline
+0 (ec. 1) & 0.1853 & 33.91 & $-0.153$ & -- \\ \hline
+1 & 0.1668 & 37.68 & 0.135 & 0.0185 \\ \hline
+2 & 0.1754 & 35.82 & $-0.003$ & 0.0087 \\ \hline
+3 & 0.1752 & 35.86 & $-1.6\times10^{-5}$ & $1.9\times10^{-4}$ \\ \hline
+4 & 0.1752 & 35.86 & $6.4\times10^{-9}$ & $9.9\times10^{-7}$ \\ \hline
+5 & 0.1752 & 35.86 & $-1.3\times10^{-14}$ & $4.1\times10^{-10}$ \\ \hline
 \end{tabular}
 \end{table}
 
@@ -784,105 +773,67 @@ número del modo $n$.
 \label{tab:zeevaertRes}
 \footnotesize
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|l|c|c|}
+\begin{tabular}{|l|c|}
 \hline
-\thead{Resultado} & \thead{Modo 1} & \thead{Modo 2} \\
+\thead{Resultado} & \thead{Valor} \\
 \hline
-Periodo con la ecuación (1), $T_n$ (s) & 0.556 & 0.185 \\ \hline
-Periodo convergido, $T$ (s) & \textbf{0.465} & \textbf{0.175} \\ \hline
-Desplazamiento en superficie, $\delta_0$ (mm) & 17.48 & 2.48 \\ \hline
-Desplazamiento en la roca, $\delta_{30}$ (mm) & 0.00 & 0.00 \\ \hline
-Esfuerzo cortante en la roca, $\tau_{30}$ (kPa) & 75.8 & $-60.3$ \\ \hline
-Nodo (cambio de signo de $\delta$) & no tiene & 6.6 m \\ \hline
-$|\gamma|_{\max}$ estrato 1 (\%) & 0.152 (14 -- 15 m) & 0.059 (6 -- 7 m) \\ \hline
-$|\gamma|_{\max}$ estrato 2 (\%) & 0.027 & 0.021 \\ \hline
+Periodo con la ecuación (1), $T_n$ (s) & 0.185 \\ \hline
+Periodo convergido, $T$ (s) & \textbf{0.175} \\ \hline
+Desplazamiento en superficie, $\delta_0$ (mm) & 2.48 \\ \hline
+Desplazamiento en la roca, $\delta_{30}$ (mm) & 0.00 \\ \hline
+Esfuerzo cortante en la roca, $\tau_{30}$ (kPa) & $-60.3$ \\ \hline
+Cambio de signo de $\delta$ & 6.6 m \\ \hline
+$|\tau|_{\max}$ en el estrato 1 (kPa) & 25.2 (7 m) \\ \hline
+$|\gamma|_{\max}$ estrato 1 (\%) & 0.059 (6 -- 7 m) \\ \hline
+$|\gamma|_{\max}$ estrato 2 (\%) & 0.021 (29 -- 30 m) \\ \hline
 \end{tabular}
 \end{table}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m1_delta.png}\hfill
-    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m1_tau.png}\hfill
-    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m1_gamma.png}
-    \caption{Modo 1: desplazamiento, esfuerzo cortante y distorsión angular.}
-    \label{fig:zeevaertM1}
-\end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_delta.png}\hfill
     \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_tau.png}\hfill
     \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_gamma.png}
-    \caption{Modo 2: desplazamiento, esfuerzo cortante y distorsión angular.}
-    \label{fig:zeevaertM2}
+    \caption{Resultados de desplazamiento, esfuerzo cortante y distorsión angular.}
+    \label{fig:zeevaert}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\customtablecaption{Tabla 17}{Desplazamiento, esfuerzo cortante y distorsión angular en profundidad.}
+\customtablecaption{Tabla 17}{Desplazamiento, esfuerzo cortante y distorsión angular en profundidad ($T=0.175$ s).}
 \label{tab:zeevaertPerfil}
 \scriptsize
 \renewcommand{\arraystretch}{1.0}
-\begin{tabular}{|c|c|c|c|c|c|c|}
+\begin{tabular}{|c|c|c|c||c|c|c|c|}
 \hline
-\multirow{2}{*}{\thead{$z$ (m)}} & \multicolumn{3}{c|}{\thead{Modo 1 ($T=0.465$ s)}} & \multicolumn{3}{c|}{\thead{Modo 2 ($T=0.175$ s)}} \\
-\cline{2-7}
- & \thead{$\delta$ (mm)} & \thead{$\tau$ (kPa)} & \thead{$\gamma$ (\%)} & \thead{$\delta$ (mm)} & \thead{$\tau$ (kPa)} & \thead{$\gamma$ (\%)} \\
+\multicolumn{4}{|c||}{\textbf{Estrato 1: arena SP-SM (0 -- 15 m)}} & \multicolumn{4}{c|}{\textbf{Estrato 2: arcilla CL (15 -- 30 m)}} \\
 \hline
-0 & 17.48 & 0.0 & 0.0071 & 2.48 & 0.0 & 0.0070 \\
-1 & 17.41 & 6.0 & 0.0212 & 2.41 & 6.0 & 0.0206 \\
-2 & 17.20 & 12.0 & 0.0351 & 2.20 & 11.6 & 0.0330 \\
-3 & 16.85 & 17.9 & 0.0487 & 1.87 & 16.6 & 0.0435 \\
-4 & 16.36 & 23.6 & 0.0619 & 1.44 & 20.6 & 0.0516 \\
-5 & 15.74 & 29.2 & 0.0747 & 0.92 & 23.5 & 0.0568 \\
-6 & 15.00 & 34.5 & 0.0868 & 0.35 & 25.0 & 0.0588 \\
-7 & 14.13 & 39.5 & 0.0982 & $-0.23$ & 25.2 & 0.0575 \\
-8 & 13.15 & 44.3 & 0.1089 & $-0.81$ & 23.9 & 0.0530 \\
-9 & 12.06 & 48.6 & 0.1186 & $-1.34$ & 21.3 & 0.0454 \\
-10 & 10.87 & 52.6 & 0.1274 & $-1.79$ & 17.5 & 0.0353 \\
-11 & 9.60 & 56.1 & 0.1352 & $-2.15$ & 12.7 & 0.0232 \\
-12 & 8.25 & 59.2 & 0.1418 & $-2.38$ & 7.1 & 0.0098 \\
-13 & 6.83 & 61.8 & 0.1474 & $-2.48$ & 1.2 & $-0.0041$ \\
-14 & 5.36 & 63.9 & 0.1517 & $-2.44$ & $-4.8$ & $-0.0179$ \\
+\thead{$z$ (m)} & \thead{$\delta$ (mm)} & \thead{$\tau$ (kPa)} & \thead{$\gamma$ (\%)} & \thead{$z$ (m)} & \thead{$\delta$ (mm)} & \thead{$\tau$ (kPa)} & \thead{$\gamma$ (\%)} \\
 \hline
-15 & 3.84 & 65.5 & 0.0234 & $-2.26$ & $-10.5$ & $-0.0047$ \\
-17 & 3.37 & 68.0 & 0.0243 & $-2.14$ & $-21.3$ & $-0.0084$ \\
-19 & 2.88 & 70.2 & 0.0250 & $-1.96$ & $-31.4$ & $-0.0119$ \\
-21 & 2.37 & 72.0 & 0.0256 & $-1.70$ & $-40.4$ & $-0.0150$ \\
-23 & 1.86 & 73.5 & 0.0261 & $-1.39$ & $-47.9$ & $-0.0175$ \\
-25 & 1.33 & 74.6 & 0.0265 & $-1.03$ & $-53.9$ & $-0.0195$ \\
-27 & 0.80 & 75.3 & 0.0267 & $-0.63$ & $-58.0$ & $-0.0207$ \\
-29 & 0.27 & 75.7 & 0.0268 & $-0.21$ & $-60.0$ & $-0.0213$ \\
-30 & 0.00 & 75.8 & -- & 0.00 & $-60.3$ & -- \\
+0 & 2.48 & 0.0 & 0.0070 & 15 & $-2.26$ & $-10.5$ & $-0.0047$ \\
+1 & 2.41 & 6.0 & 0.0206 & 16 & $-2.21$ & $-16.0$ & $-0.0066$ \\
+2 & 2.20 & 11.6 & 0.0330 & 17 & $-2.14$ & $-21.3$ & $-0.0084$ \\
+3 & 1.87 & 16.6 & 0.0435 & 18 & $-2.06$ & $-26.4$ & $-0.0102$ \\
+4 & 1.44 & 20.6 & 0.0516 & 19 & $-1.96$ & $-31.4$ & $-0.0119$ \\
+5 & 0.92 & 23.5 & 0.0568 & 20 & $-1.84$ & $-36.0$ & $-0.0135$ \\
+6 & 0.35 & 25.0 & 0.0588 & 21 & $-1.70$ & $-40.4$ & $-0.0150$ \\
+7 & $-0.23$ & 25.2 & 0.0575 & 22 & $-1.55$ & $-44.3$ & $-0.0163$ \\
+8 & $-0.81$ & 23.9 & 0.0530 & 23 & $-1.39$ & $-47.9$ & $-0.0175$ \\
+9 & $-1.34$ & 21.3 & 0.0454 & 24 & $-1.21$ & $-51.1$ & $-0.0186$ \\
+10 & $-1.79$ & 17.5 & 0.0353 & 25 & $-1.03$ & $-53.9$ & $-0.0195$ \\
+11 & $-2.15$ & 12.7 & 0.0232 & 26 & $-0.83$ & $-56.2$ & $-0.0202$ \\
+12 & $-2.38$ & 7.1 & 0.0098 & 27 & $-0.63$ & $-58.0$ & $-0.0207$ \\
+13 & $-2.48$ & 1.2 & $-0.0041$ & 28 & $-0.42$ & $-59.3$ & $-0.0211$ \\
+14 & $-2.44$ & $-4.8$ & $-0.0179$ & 29 & $-0.21$ & $-60.0$ & $-0.0213$ \\
+15 & $-2.26$ & $-10.5$ & -- & 30 & 0.00 & $-60.3$ & -- \\
 \hline
 \end{tabular}
 
 \vspace{2pt}
-{\scriptsize $\gamma$ es la del subestrato que empieza en $z$. En el estrato 2 se muestra cada 2 m; la tabla completa está en el Excel.}
+{\scriptsize $\gamma$ es la del subestrato entre $z$ y $z+1$ m; a 15 m $\delta$ y $\tau$ son los del contacto entre los dos estratos.}
 \end{table}
 
-\textbf{Comprobación.} En los dos modos se cumplen las condiciones de borde:
-en superficie $\tau=0$ y $\delta$ es máximo, y en la roca $\delta_{30}/\delta_0$
-queda por debajo de $10^{-14}$ con $\tau$ máximo
-(Figuras~\ref{fig:zeevaertM1} y~\ref{fig:zeevaertM2}). El modo 1 no cambia de
-signo y el modo 2 tiene un nodo a 6.6 m, como corresponde a cada modo. La
-secante converge en 5 iteraciones (Tabla~\ref{tab:zeevaertSecante}).
-
-\textbf{Análisis.} El periodo fundamental es 0.465 s, un 16\,\% menor que los
-0.556 s de la ecuación (1), porque la $V_s$ de la arcilla es 2.6 veces la de la
-arena y la ecuación supone un estrato homogéneo; en el modo 2 la diferencia es
-del 5\,\%. En el modo 1 el 78\,\% del desplazamiento en superficie
-(17.5 mm) ocurre en la arena: su distorsión crece con la profundidad hasta
-0.15\,\% justo encima del contacto, mientras en la arcilla queda en 0.03\,\%. El
-salto de $\gamma$ a 15 m se debe al cambio de rigidez, ya que $\tau$ es
-continuo. El esfuerzo cortante crece hasta 75.8 kPa en la roca. El modo 2
-desplaza solo 2.5 mm y su cortante máximo dentro de la arena (25 kPa a 7 m)
-es la tercera parte del modo 1, así que la respuesta la controla el modo 1.
-
-El cálculo usa $G_0$, es decir, rigidez de deformaciones pequeñas. Con
-$\gamma=0.15$\,\% la curva de la arena (punto 2) ya da $G/G_{\max}\approx0.67$,
-de modo que en un sismo real el periodo será mayor que 0.465 s. Ese efecto lo
-tiene en cuenta DEEPSOIL (punto 5), con el que se comparan estos resultados.
+El periodo de vibración es 0.175 s, un 5\,\% menor que el de la ecuación (1). El desplazamiento máximo es 2.48 mm en superficie y cambia de signo a 6.6 m; el esfuerzo cortante llega a 60.3 kPa en la roca. La distorsión se concentra en la arena (0.059\,\% a 6--7 m, contra 0.021\,\% en la arcilla).
 
 \section{Punto 4: sismos de análisis}
 
