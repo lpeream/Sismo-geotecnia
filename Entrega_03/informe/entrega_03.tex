@@ -23,6 +23,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{makecell}
+\usepackage{multirow}
 \renewcommand{\theadfont}{\bfseries\footnotesize}
 \usepackage{tocloft}
 \usepackage{fancyhdr}
@@ -510,65 +511,378 @@ literatura (Figura~\ref{fig:curvaE1}).
     \label{fig:curvaE1}
 \end{figure}
 
-\textbf{Estrato 2.} La columna resonante solo llega a 0.05\%, así que la
-curva se completa con las de \textcite{vucetic1991}, tomadas de
-\textcite{kramer1996} (Figuras~\ref{fig:vdG} y~\ref{fig:vdD}). Aunque el IP
-es 18, los puntos de $G/G_{\max}$ caen sobre la curva de IP $=50$,
-posiblemente por el confinamiento de 400 kPa, que estas curvas no consideran.
-Se adopta la curva de IP $=50$ para $G/G_{\max}$ y amortiguamiento
-(Figura~\ref{fig:combE2} y Tabla~\ref{tab:curvaE2}). El amortiguamiento
-medido (menos de 1\%) queda por debajo de todas las curvas.
+\textbf{Estrato 2.} La columna resonante solo llega a 0.05\,\%, así que la
+curva se completa con la literatura. Las curvas de \textcite{vucetic1991} no
+sirven: los puntos cruzan de la curva de IP $=15$ a la de IP $=100$
+(Figura~\ref{fig:vdG}), porque esas curvas no tienen en cuenta el confinamiento
+(400 kPa en el ensayo). Se usan dos modelos que sí lo tienen en cuenta:
+\textcite{darendeli2001} y el de Zhang, Andrus y Juang, publicado en
+\textcite{andrus2003}. Los dos usan
+$G/G_{\max}=1/\left[1+(\gamma/\gamma_r)^{\alpha}\right]$ y cambian en la
+forma de calcular $\gamma_r$, $\alpha$ y $D$:
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item Darendeli: $\gamma_r=(0.0352+0.0010\,\text{IP}\,\text{OCR}^{0.3246})
+    (\sigma'_m/P_a)^{0.3483}$, $\alpha=0.919$ y
+    $D=b\,(G/G_{\max})^{0.1}D_{\text{Masing}}+D_{\min}$.
+    \item Zhang: $\gamma_r=\gamma_{r1}(\sigma'_m/P_a)^{k}$,
+    $D_{\min}=D_{\min 1}(\sigma'_m/P_a)^{-k/2}$ y
+    $D=D_{\min}+12.2(G/G_{\max})^2-34.2\,G/G_{\max}+22.0$, con $\gamma_{r1}$,
+    $\alpha$, $k$ y $D_{\min 1}$ de la Tabla 3.3 de \textcite{andrus2003}
+    según la edad geológica y el IP.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{../figuras/vucetic_dobry_G_E2_excel.png}
+    \caption{Estrato 2: $G/G_{\max}$ y Vucetic y Dobry (1991).}
+    \label{fig:vdG}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\customtablecaption{Tabla 12}{Parámetros de los modelos para el estrato 2 y su justificación.}
+\label{tab:paramE2}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|p{9.2cm}|}
+\hline
+\thead{Parámetro} & \thead{Darendeli} & \thead{Zhang} & \thead{Justificación} \\
+\hline
+$G_{\max}$ (MPa) & 282.5 & 282.5 & Down hole del estrato 2 (Tabla~\ref{tab:perfil}). \\ \hline
+IP (\%) & 18 & 18 & Promedio de las cuatro muestras del estrato (11, 16, 17 y 27\,\%). \\ \hline
+$\sigma'_m$ (kPa) & 400 & 400 & Confinamiento de la columna resonante, para comparar la curva con
+los mismos ensayos. En campo, a 20 m, $\sigma'_m\approx118$ kPa (nivel freático en
+superficie y $K_0=0.5$): $\gamma_r$ baja a 0.126\,\% con Zhang y a 0.056\,\% con Darendeli. \\ \hline
+$P_a$ (kPa) & 101.3 & 100 & Presión de referencia de cada autor. \\ \hline
+OCR & 1 & -- & Arcilla blanda (Tabla~\ref{tab:atterberg}); se toma normalmente consolidada. \\ \hline
+$N$ (ciclos) & 10 & -- & Número de ciclos típico de un sismo; valor por defecto de DEEPSOIL. \\ \hline
+$f$ (Hz) & 1 & -- & Frecuencia típica de un sismo; valor por defecto de DEEPSOIL. \\ \hline
+Edad geológica & -- & Holoceno & Arcilla blanda, húmeda y sin cementar, como un aluvión reciente del
+valle del Magdalena (Cuaternario). Es además la edad que mejor se ajusta a los ensayos
+(error RMSE de 0.054, contra 0.108 del Terciario y 0.153 del Pleistoceno). \\ \hline
+$\gamma_{r1}$ (\%) & -- & 0.122 & Tabla 3.3, Holoceno, interpolado entre IP $=15$ y 30. \\ \hline
+$k$ & -- & 0.183 & Tabla 3.3, Holoceno, interpolado. \\ \hline
+$D_{\min 1}$ (\%) & -- & 1.33 & Tabla 3.3, Holoceno, interpolado. \\ \hline
+$\alpha$ & 0.919 & 0.962 & Darendeli: constante del modelo. Zhang: Tabla 3.3 interpolado. \\ \hline
+$b$ & 0.620 & -- & $0.6329-0.0057\ln N$ \parencite{darendeli2001}. \\ \hline
+$\gamma_r$ (\%) & 0.086 & 0.158 & Calculado con las ecuaciones de cada modelo. \\ \hline
+$D_{\min}$ (\%) & 0.69 & 1.17 & Calculado. No se usa el 0.02\,\% medido: la columna resonante
+trabaja a frecuencias y números de ciclos mucho mayores que un sismo, y por eso
+\textcite{andrus2003} calibran $D_{\min}$ solo con corte torsional. \\ \hline
+RMSE de $G/G_{\max}$ & 0.116 & 0.054 & Error cuadrático medio contra los cinco puntos de la columna resonante. \\ \hline
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
     \centering
     \begin{minipage}[b]{0.49\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{../figuras/vucetic_dobry_G_E2_excel.png}
-        \caption{Estrato 2: $G/G_{\max}$ y Vucetic y Dobry (1991).}
-        \label{fig:vdG}
+        \includegraphics[width=\linewidth]{../figuras/zhang_G_E2_excel.png}
     \end{minipage}\hfill
     \begin{minipage}[b]{0.49\linewidth}
         \centering
-        \includegraphics[width=\linewidth]{../figuras/vucetic_dobry_D_E2_excel.png}
-        \caption{Estrato 2: amortiguamiento y Vucetic y Dobry (1991).}
-        \label{fig:vdD}
+        \includegraphics[width=\linewidth]{../figuras/zhang_D_E2_excel.png}
     \end{minipage}
+    \caption{Estrato 2: ensayos y modelo de Zhang \parencite{andrus2003}, Holoceno.}
+    \label{fig:zhangE2}
 \end{figure}
 
-\noindent
-\begin{minipage}[c]{0.66\linewidth}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../figuras/darendeli_G_E2_excel.png}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../figuras/darendeli_D_E2_excel.png}
+    \end{minipage}
+    \caption{Estrato 2: ensayos y modelo de Darendeli (2001).}
+    \label{fig:darendeliE2}
+\end{figure}
+
+\textbf{Curva adoptada.} Se adopta Zhang, Holoceno (Figura~\ref{fig:zhangE2} y
+Tabla~\ref{tab:curvaE2}), porque es la que mejor se ajusta a los ensayos.
+Darendeli (Figura~\ref{fig:darendeliE2}) degrada más y sirve como caso de
+sensibilidad en DEEPSOIL. Las dos curvas degradan y amortiguan más que la
+muestra, así que son conservadoras.
+
+\textbf{Aplicabilidad a suelos colombianos.} Los dos modelos son empíricos y no
+incluyen suelos colombianos. Darendeli se calibró con unas 110 muestras de EE.
+UU. (sobre todo California y Carolina del Sur) y Taiwán; Zhang, con 122
+muestras de Carolina del Sur. Por eso tienen estas restricciones:
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item Valen para suelos parecidos a los de su base de datos: arenas, limos
+    y arcillas no cementados de plasticidad baja a media. La arcilla CL de
+    Neiva (IP de 11 a 27) está en ese rango. No valen para suelos volcánicos,
+    residuales tropicales o con estructura, que se comportan distinto.
+    \item Los valores del Holoceno de la Tabla 3.3 salen de solo 6 muestras, y
+    los autores los marcan como tentativos.
+    \item Por encima de 0.05\,\% no hay ensayos para comprobar la curva, y
+    \textcite{andrus2003} advierten que a deformaciones grandes el modelo
+    tiende a subestimar $G/G_{\max}$ y a sobrestimar $D$.
+\end{itemize}
+Por eso las curvas se comparan con los ensayos del sitio antes de usarlas, y
+Darendeli se mantiene como caso de sensibilidad.
+
+\begin{table}[H]
 \centering
-\includegraphics[width=\linewidth]{../figuras/combinada_E2_excel.png}
-\captionof{figure}{Estrato 2: ensayos y curva adoptada (Vucetic y Dobry, IP $=50$).}
-\label{fig:combE2}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.31\linewidth}
-\centering
-\captionsetup{type=table}
-\customtablecaption{Tabla 12}{Curva adoptada, estrato 2 (IP $=50$).}
+\customtablecaption{Tabla 13}{Curvas del estrato 2 para DEEPSOIL (adoptada: Zhang, Holoceno).}
 \label{tab:curvaE2}
 \footnotesize
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|c|c|c|}
+\begin{tabular}{|c|c|c|c|c|}
 \hline
-\thead{$\gamma$\\(\%)} & \thead{$G/G_{\max}$} & \thead{$\xi$\\(\%)} \\
+\multirow{2}{*}{\thead{$\gamma$ (\%)}} & \multicolumn{2}{c|}{\thead{Zhang, Holoceno (adoptada)}} & \multicolumn{2}{c|}{\thead{Darendeli (sensibilidad)}} \\
+\cline{2-5}
+ & \thead{$G/G_{\max}$} & \thead{$D$ (\%)} & \thead{$G/G_{\max}$} & \thead{$D$ (\%)} \\
 \hline
-0.0001 & 1.000 & -- \\ \hline
-0.001 & 1.000 & -- \\ \hline
-0.002 & 1.000 & 1.3 \\ \hline
-0.005 & 0.987 & 2.3 \\ \hline
-0.01 & 0.959 & 2.9 \\ \hline
-0.02 & 0.905 & 3.6 \\ \hline
-0.05 & 0.788 & 4.8 \\ \hline
-0.1 & 0.671 & 6.1 \\ \hline
-0.2 & 0.542 & 7.9 \\ \hline
-0.5 & 0.379 & 10.8 \\ \hline
-1 & 0.260 & 13.1 \\ \hline
+0.0001 & 0.999 & 1.18 & 0.998 & 0.71 \\ \hline
+0.0002 & 0.998 & 1.19 & 0.996 & 0.73 \\ \hline
+0.0005 & 0.996 & 1.21 & 0.991 & 0.77 \\ \hline
+0.001 & 0.992 & 1.25 & 0.984 & 0.85 \\ \hline
+0.002 & 0.985 & 1.32 & 0.969 & 1.00 \\ \hline
+0.005 & 0.965 & 1.53 & 0.932 & 1.44 \\ \hline
+0.01 & 0.934 & 1.87 & 0.878 & 2.13 \\ \hline
+0.02 & 0.879 & 2.53 & 0.792 & 3.36 \\ \hline
+0.05 & 0.751 & 4.37 & 0.622 & 6.20 \\ \hline
+0.1 & 0.608 & 6.89 & 0.465 & 9.27 \\ \hline
+0.2 & 0.443 & 10.42 & 0.315 & 12.72 \\ \hline
+0.5 & 0.248 & 15.45 & 0.165 & 16.83 \\ \hline
+1 & 0.145 & 18.48 & 0.095 & 19.06 \\ \hline
+2 & 0.080 & 20.52 & 0.052 & 20.38 \\ \hline
+5 & 0.035 & 22.00 & 0.023 & 20.91 \\ \hline
+10 & 0.018 & 22.56 & 0.012 & 20.62 \\ \hline
 \end{tabular}
-\end{minipage}
+\end{table}
 
 \section{Punto 3: análisis modal de Zeevaert}
 
+\subsection{Procedimiento}
+
+La metodología es un método iterativo propuesto por \textcite{zeevaert1983}:
+el depósito se trata como una viga de cortante sobre roca y, con las
+propiedades dinámicas halladas antes, se obtienen el periodo de cada modo y la
+variación de los desplazamientos $\delta$ y de los esfuerzos cortantes $\tau$
+con la profundidad. Los cálculos están en las hojas ``ZEEVAERT Modo 1'' y
+``ZEEVAERT Modo 2'' del libro de Excel, que son iguales y solo cambian el
+número del modo $n$.
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+    \item Se calcula el periodo de vibración del modo $n$ en función de los
+    espesores y de las velocidades de onda cortante de los estratos:
+    \begin{equation}
+        T_n=\frac{4}{2n-1}\sum\frac{d_i}{V_{si}}
+    \end{equation}
+    \item Se calcula la frecuencia angular del sistema:
+    \begin{equation}
+        \omega_n=\frac{2\pi}{T_n}
+    \end{equation}
+    \item El suelo se divide en subestratos de $d_i=1$ m (30 en total, 15 por
+    estrato) y para cada uno se calculan:
+    \begin{equation}
+        N_i=\frac{\rho_i\,d_i^2\,\omega_n^2}{4G_i}
+    \end{equation}
+    \begin{equation}
+        A_i=\frac{1-N_i}{1+N_i}
+    \end{equation}
+    \begin{equation}
+        B_i=\frac{1}{1+N_i}\cdot\frac{d_i}{G_i}
+    \end{equation}
+    \begin{equation}
+        C_i=0.5\,\rho_i\,d_i\,\omega_n^2
+    \end{equation}
+    \item Los cálculos van desde la superficie hasta la roca, a 30 m. En
+    superficie el esfuerzo cortante es cero y el desplazamiento es el máximo:
+    \begin{equation}
+        \tau_0=0,\qquad \delta_{\max}=\frac{A_a\,F_a\,g}{\omega_n^2}
+    \end{equation}
+    \item Los desplazamientos horizontales y los esfuerzos cortantes de cada
+    subestrato se calculan con:
+    \begin{equation}
+        \delta_{i+1}=A_i\,\delta_i-B_i\,\tau_i
+    \end{equation}
+    \begin{equation}
+        \tau_{i+1}=C_i\,(\delta_i+\delta_{i+1})+\tau_i
+    \end{equation}
+    \item En la roca el desplazamiento debe ser cero. Con el $T_n$ de la
+    ecuación (1) no lo es, porque esa ecuación es exacta solo para un estrato
+    homogéneo. Por eso $T$ se corrige con el método de la secante hasta que
+    $r=\delta_{30}/\delta_0=0$:
+    \begin{equation}
+        T_{k+1}=T_k-r_k\,\frac{T_k-T_{k-1}}{r_k-r_{k-1}},\qquad T_1=0.9\,T_0
+    \end{equation}
+    \item La distorsión angular de cada subestrato es
+    $\gamma_i=(\delta_i-\delta_{i+1})/d_i$.
+\end{enumerate}
+
+\subsection{Parámetros del suelo}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item $A_a=0.25$ para Neiva \parencite{nsr10}.
+    \item Velocidad media de la onda cortante (NSR-10, A.2.4-1):
+    $\bar{V}_s=30/(15/150+15/385)=216$ m/s, así que el perfil es tipo D
+    (entre 180 y 360 m/s).
+    \item Coeficiente de amplificación para periodos cortos: $F_a=1.3$
+    (Tabla A.2.4-3 de la NSR-10, perfil D, interpolado entre 1.4 para
+    $A_a=0.2$ y 1.2 para $A_a=0.3$).
+    \item $g=9.81$ m/s$^2$. Como el perfil tiene dos estratos, se calculan los
+    modos 1 y 2.
+    \item $V_s$ del down hole y $\gamma_h$ promedio de las muestras
+    (Tabla~\ref{tab:perfil}); $\rho=\gamma_h/g$ y $G_0=\rho V_s^2$.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\customtablecaption{Tabla 14}{Datos por estrato y constantes de los subestratos.}
+\label{tab:zeevaertDatos}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\thead{Estrato}} & \multirow{2}{*}{\thead{Prof.\\(m)}} & \multirow{2}{*}{\thead{$\gamma_h$\\(kN/m$^3$)}} & \multirow{2}{*}{\thead{$V_s$\\(m/s)}} & \multirow{2}{*}{\thead{$\rho$\\(kN·s$^2$/m$^4$)}} & \multirow{2}{*}{\thead{$G_0$\\(kPa)}} & \multirow{2}{*}{\thead{Modo}} & \multicolumn{4}{c|}{\thead{Constantes ($d_i=1$ m)}} \\
+\cline{8-11}
+ & & & & & & & \thead{$N_i$} & \thead{$A_i$} & \thead{$B_i$ (m/kPa)} & \thead{$C_i$ (kPa/m)} \\
+\hline
+\multirow{2}{*}{1} & \multirow{2}{*}{0 -- 15} & \multirow{2}{*}{18.6} & \multirow{2}{*}{150} & \multirow{2}{*}{1.896} & \multirow{2}{*}{42\,661} & 1 & 0.00203 & 0.9960 & $2.34\times10^{-5}$ & 172.9 \\
+\cline{7-11}
+ & & & & & & 2 & 0.01429 & 0.9718 & $2.31\times10^{-5}$ & 1\,219 \\
+\hline
+\multirow{2}{*}{2} & \multirow{2}{*}{15 -- 30} & \multirow{2}{*}{18.7} & \multirow{2}{*}{385} & \multirow{2}{*}{1.906} & \multirow{2}{*}{282\,549} & 1 & 0.00031 & 0.9994 & $3.54\times10^{-6}$ & 173.8 \\
+\cline{7-11}
+ & & & & & & 2 & 0.00217 & 0.9957 & $3.53\times10^{-6}$ & 1\,226 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\customtablecaption{Tabla 15}{Convergencia del periodo por el método de la secante.}
+\label{tab:zeevaertSecante}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\thead{Iteración $k$}} & \multicolumn{3}{c|}{\thead{Modo 1}} & \multicolumn{3}{c|}{\thead{Modo 2}} \\
+\cline{2-7}
+ & \thead{$T_k$ (s)} & \thead{$\omega_k$ (rad/s)} & \thead{$\delta_{30}/\delta_0$} & \thead{$T_k$ (s)} & \thead{$\omega_k$ (rad/s)} & \thead{$\delta_{30}/\delta_0$} \\
+\hline
+0 (ec. 1) & 0.5558 & 11.30 & 0.237 & 0.1853 & 33.91 & $-0.153$ \\ \hline
+1 & 0.5003 & 12.56 & 0.101 & 0.1668 & 37.68 & 0.135 \\ \hline
+2 & 0.4591 & 13.69 & $-0.019$ & 0.1754 & 35.82 & $-0.003$ \\ \hline
+3 & 0.4657 & 13.49 & $1.2\times10^{-3}$ & 0.1752 & 35.86 & $-1.6\times10^{-5}$ \\ \hline
+4 & 0.4653 & 13.50 & $1.2\times10^{-5}$ & 0.1752 & 35.86 & $6.4\times10^{-9}$ \\ \hline
+5 & 0.4653 & 13.50 & $-8.2\times10^{-9}$ & 0.1752 & 35.86 & $-1.3\times10^{-14}$ \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Resultados}
+
+\begin{table}[H]
+\centering
+\customtablecaption{Tabla 16}{Resumen del análisis de Zeevaert.}
+\label{tab:zeevaertRes}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|l|c|c|}
+\hline
+\thead{Resultado} & \thead{Modo 1} & \thead{Modo 2} \\
+\hline
+Periodo con la ecuación (1), $T_n$ (s) & 0.556 & 0.185 \\ \hline
+Periodo convergido, $T$ (s) & \textbf{0.465} & \textbf{0.175} \\ \hline
+Desplazamiento en superficie, $\delta_0$ (mm) & 17.48 & 2.48 \\ \hline
+Desplazamiento en la roca, $\delta_{30}$ (mm) & 0.00 & 0.00 \\ \hline
+Esfuerzo cortante en la roca, $\tau_{30}$ (kPa) & 75.8 & $-60.3$ \\ \hline
+Nodo (cambio de signo de $\delta$) & no tiene & 6.6 m \\ \hline
+$|\gamma|_{\max}$ estrato 1 (\%) & 0.152 (14 -- 15 m) & 0.059 (6 -- 7 m) \\ \hline
+$|\gamma|_{\max}$ estrato 2 (\%) & 0.027 & 0.021 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m1_delta.png}\hfill
+    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m1_tau.png}\hfill
+    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m1_gamma.png}
+    \caption{Modo 1: desplazamiento, esfuerzo cortante y distorsión angular.}
+    \label{fig:zeevaertM1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_delta.png}\hfill
+    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_tau.png}\hfill
+    \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_gamma.png}
+    \caption{Modo 2: desplazamiento, esfuerzo cortante y distorsión angular.}
+    \label{fig:zeevaertM2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\customtablecaption{Tabla 17}{Desplazamiento, esfuerzo cortante y distorsión angular en profundidad.}
+\label{tab:zeevaertPerfil}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\thead{$z$ (m)}} & \multicolumn{3}{c|}{\thead{Modo 1 ($T=0.465$ s)}} & \multicolumn{3}{c|}{\thead{Modo 2 ($T=0.175$ s)}} \\
+\cline{2-7}
+ & \thead{$\delta$ (mm)} & \thead{$\tau$ (kPa)} & \thead{$\gamma$ (\%)} & \thead{$\delta$ (mm)} & \thead{$\tau$ (kPa)} & \thead{$\gamma$ (\%)} \\
+\hline
+0 & 17.48 & 0.0 & 0.0071 & 2.48 & 0.0 & 0.0070 \\
+1 & 17.41 & 6.0 & 0.0212 & 2.41 & 6.0 & 0.0206 \\
+2 & 17.20 & 12.0 & 0.0351 & 2.20 & 11.6 & 0.0330 \\
+3 & 16.85 & 17.9 & 0.0487 & 1.87 & 16.6 & 0.0435 \\
+4 & 16.36 & 23.6 & 0.0619 & 1.44 & 20.6 & 0.0516 \\
+5 & 15.74 & 29.2 & 0.0747 & 0.92 & 23.5 & 0.0568 \\
+6 & 15.00 & 34.5 & 0.0868 & 0.35 & 25.0 & 0.0588 \\
+7 & 14.13 & 39.5 & 0.0982 & $-0.23$ & 25.2 & 0.0575 \\
+8 & 13.15 & 44.3 & 0.1089 & $-0.81$ & 23.9 & 0.0530 \\
+9 & 12.06 & 48.6 & 0.1186 & $-1.34$ & 21.3 & 0.0454 \\
+10 & 10.87 & 52.6 & 0.1274 & $-1.79$ & 17.5 & 0.0353 \\
+11 & 9.60 & 56.1 & 0.1352 & $-2.15$ & 12.7 & 0.0232 \\
+12 & 8.25 & 59.2 & 0.1418 & $-2.38$ & 7.1 & 0.0098 \\
+13 & 6.83 & 61.8 & 0.1474 & $-2.48$ & 1.2 & $-0.0041$ \\
+14 & 5.36 & 63.9 & 0.1517 & $-2.44$ & $-4.8$ & $-0.0179$ \\
+\hline
+15 & 3.84 & 65.5 & 0.0234 & $-2.26$ & $-10.5$ & $-0.0047$ \\
+17 & 3.37 & 68.0 & 0.0243 & $-2.14$ & $-21.3$ & $-0.0084$ \\
+19 & 2.88 & 70.2 & 0.0250 & $-1.96$ & $-31.4$ & $-0.0119$ \\
+21 & 2.37 & 72.0 & 0.0256 & $-1.70$ & $-40.4$ & $-0.0150$ \\
+23 & 1.86 & 73.5 & 0.0261 & $-1.39$ & $-47.9$ & $-0.0175$ \\
+25 & 1.33 & 74.6 & 0.0265 & $-1.03$ & $-53.9$ & $-0.0195$ \\
+27 & 0.80 & 75.3 & 0.0267 & $-0.63$ & $-58.0$ & $-0.0207$ \\
+29 & 0.27 & 75.7 & 0.0268 & $-0.21$ & $-60.0$ & $-0.0213$ \\
+30 & 0.00 & 75.8 & -- & 0.00 & $-60.3$ & -- \\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+{\scriptsize $\gamma$ es la del subestrato que empieza en $z$. En el estrato 2 se muestra cada 2 m; la tabla completa está en el Excel.}
+\end{table}
+
+\textbf{Comprobación.} En los dos modos se cumplen las condiciones de borde:
+en superficie $\tau=0$ y $\delta$ es máximo, y en la roca $\delta_{30}/\delta_0$
+queda por debajo de $10^{-14}$ con $\tau$ máximo
+(Figuras~\ref{fig:zeevaertM1} y~\ref{fig:zeevaertM2}). El modo 1 no cambia de
+signo y el modo 2 tiene un nodo a 6.6 m, como corresponde a cada modo. La
+secante converge en 5 iteraciones (Tabla~\ref{tab:zeevaertSecante}).
+
+\textbf{Análisis.} El periodo fundamental es 0.465 s, un 16\,\% menor que los
+0.556 s de la ecuación (1), porque la $V_s$ de la arcilla es 2.6 veces la de la
+arena y la ecuación supone un estrato homogéneo; en el modo 2 la diferencia es
+del 5\,\%. En el modo 1 el 78\,\% del desplazamiento en superficie
+(17.5 mm) ocurre en la arena: su distorsión crece con la profundidad hasta
+0.15\,\% justo encima del contacto, mientras en la arcilla queda en 0.03\,\%. El
+salto de $\gamma$ a 15 m se debe al cambio de rigidez, ya que $\tau$ es
+continuo. El esfuerzo cortante crece hasta 75.8 kPa en la roca. El modo 2
+desplaza solo 2.5 mm y su cortante máximo dentro de la arena (25 kPa a 7 m)
+es la tercera parte del modo 1, así que la respuesta la controla el modo 1.
+
+El cálculo usa $G_0$, es decir, rigidez de deformaciones pequeñas. Con
+$\gamma=0.15$\,\% la curva de la arena (punto 2) ya da $G/G_{\max}\approx0.67$,
+de modo que en un sismo real el periodo será mayor que 0.465 s. Ese efecto lo
+tiene en cuenta DEEPSOIL (punto 5), con el que se comparan estos resultados.
 
 \section{Punto 4: sismos de análisis}
 

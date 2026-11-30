@@ -29,10 +29,18 @@ crudos del down hole están en `recursos/`.
     y las curvas G/Gmax y ξ; en `Perfil Vs`, el perfil y el Vs30; en
     `Seed-Idriss E1` (borrador) la arena frente a Seed e Idriss (1970); en
     `Vucetic-Dobry E2` la arcilla frente a Vucetic y Dobry (1991), con los
-    valores de las curvas para IP 0 a 200.
+    valores de las curvas para IP 0 a 200; en `Zhang 2005 E2` (adoptada) y
+    `Darendeli 2001 E2` (sensibilidad) los modelos de la arcilla; en
+    `ZEEVAERT Modo 1` y `ZEEVAERT Modo 2` el análisis modal (punto 3), que solo
+    cambian en el número del modo (P2) y ajustan T por el método de la secante.
+  - `ZHAN-CURVAS.pdf`: Andrus et al. (2003), FHWA-SC-03-07, Tabla 3.3.
+  - `Sismo Geotecnia.pdf`: apuntes de clase del PEER y DEEPSOIL.
   - `DATOS DOWN HOLE 2026.xlsx` (original, no se modifica), enunciado y
     trabajo de referencia.
 - `datos/ensayos_laboratorio/`: ensayos del enunciado transcritos a CSV.
+- `datos/sismos_peer/`: guía para buscar los sismos en el PEER (`GUIA_PEER.md`)
+  y los espectros objetivo en roca para subir (.txt de 2 columnas), que genera
+  `codigo/espectro_objetivo_peer.py`.
 - `datos/sismos/` y `datos/deepsoil/`: para los puntos 4 a 6.
 - `figuras/`: figuras del informe (las `*_excel.png` salen de los Excel).
 - `informe/`: informe en LaTeX (`entrega_03.tex`, se edita directamente) y su PDF.
@@ -48,12 +56,14 @@ crudos del down hole están en `recursos/`.
   dos estratos (0.94 y 0.94).
 - **Curvas de degradación (punto 2):** la arena (E1) queda con los ensayos
   (columna resonante de 10 m y triaxial cíclico de 5 m, de 0.002 a 10 %). La
-  arcilla (E2) se completa con la curva de Vucetic y Dobry (1991) de IP = 50
-  para G/Gmax y amortiguamiento (Tabla 12 del informe): es la que mejor pasa
-  por los puntos de la columna resonante, aunque el IP real es 18 (efecto del
-  confinamiento de 400 kPa). Valores leídos de Kramer (1996), Figuras 6.42 y
-  6.45; las de IP 0, 15 y 30 de G/Gmax se verificaron con la tesis
-  `recursos/TTS1127.pdf`. Las curvas llegan hasta cerca de 1 %.
+  arcilla (E2) no se ajusta a Vucetic y Dobry (los puntos cruzan de IP 15 a
+  IP 100 por el confinamiento de 400 kPa) y se completa con Zhang, Holoceno
+  (Andrus et al. 2003; IP = 18, RMSE 0.054), con Darendeli (2001) como
+  sensibilidad (Tablas 12 y 13 del informe).
+- **Zeevaert (punto 3):** con Gmax, T1 = 0.465 s (δ superficie 17.5 mm,
+  τ roca 75.8 kPa) y T2 = 0.175 s (nodo a 6.6 m). Aa = 0.25, Fa = 1.3
+  (perfil D). La γ máxima de la arena en el modo 1 es 0.15 %, así que en
+  DEEPSOIL el periodo debe salir mayor.
 - **Amortiguamiento mínimo:** la columna resonante mide valores muy bajos a
   deformaciones pequeñas (0.02 % en la arcilla, 0.25 % en la arena). La curva
   de IP = 50 arranca en cerca de 1.3 %; revisar qué valor mínimo se usa en el
