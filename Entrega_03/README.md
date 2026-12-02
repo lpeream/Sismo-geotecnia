@@ -31,8 +31,9 @@ crudos del down hole están en `recursos/`.
     `Vucetic-Dobry E2` la arcilla frente a Vucetic y Dobry (1991), con los
     valores de las curvas para IP 0 a 200; en `Zhang 2005 E2` (adoptada) y
     `Darendeli 2001 E2` (sensibilidad) los modelos de la arcilla; en
-    `ZEEVAERT Modo 1` y `ZEEVAERT Modo 2` el análisis modal (punto 3), que solo
-    cambian en el número del modo (P2) y ajustan T por el método de la secante.
+    `ZEEVAERT Modo 2` el análisis modal del informe (punto 3, n = 2 en P2, T
+    ajustado por el método de la secante); `ZEEVAERT Modo 1` es la misma hoja
+    con n = 1 y no se usa en el informe.
   - `ZHAN-CURVAS.pdf`: Andrus et al. (2003), FHWA-SC-03-07, Tabla 3.3.
   - `Sismo Geotecnia.pdf`: apuntes de clase del PEER y DEEPSOIL.
   - `DATOS DOWN HOLE 2026.xlsx` (original, no se modifica), enunciado y
@@ -60,10 +61,10 @@ crudos del down hole están en `recursos/`.
   IP 100 por el confinamiento de 400 kPa) y se completa con Zhang, Holoceno
   (Andrus et al. 2003; IP = 18, RMSE 0.054), con Darendeli (2001) como
   sensibilidad (Tablas 12 y 13 del informe).
-- **Zeevaert (punto 3):** con Gmax, T1 = 0.465 s (δ superficie 17.5 mm,
-  τ roca 75.8 kPa) y T2 = 0.175 s (nodo a 6.6 m). Aa = 0.25, Fa = 1.3
-  (perfil D). La γ máxima de la arena en el modo 1 es 0.15 %, así que en
-  DEEPSOIL el periodo debe salir mayor.
+- **Zeevaert (punto 3):** un solo análisis con n = 2 (dos estratos), con Gmax:
+  T = 0.175 s, δ superficie 2.48 mm (cambia de signo a 6.6 m), τ roca
+  60.3 kPa, γ máxima 0.059 % en la arena. Aa = 0.25, Fa = 1.3 (perfil D).
+  Con n = 1 la misma hoja da 0.465 s (hoja `ZEEVAERT Modo 1`).
 - **Amortiguamiento mínimo:** la columna resonante mide valores muy bajos a
   deformaciones pequeñas (0.02 % en la arcilla, 0.25 % en la arena). La curva
   de IP = 50 arranca en cerca de 1.3 %; revisar qué valor mínimo se usa en el

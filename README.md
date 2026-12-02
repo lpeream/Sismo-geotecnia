@@ -9,3 +9,14 @@ El proyecto se organiza por entregas:
 Para trabajar con la primera entrega, entra en `Entrega_01` y sigue su README. La configuracion Git permanece en la raiz del repositorio. Los entornos virtuales y archivos temporales de compilacion son locales o reproducibles, por lo que no forman parte de las entregas.
 
 El repositorio Git anidado que estaba en la raíz se conservó dentro de `Entrega_01/informe_fuente/`, sin alterar su estado de fusión. Los informes preparados para cada entrega están en sus respectivas carpetas `informe/`.
+
+
+Para compilar el informe de la tercera entrega desde la raíz del repositorio:
+
+```powershell
+cd .\Entrega_03\informe
+pdflatex -interaction=nonstopmode entrega_03.tex
+biber entrega_03
+pdflatex -interaction=nonstopmode entrega_03.tex
+pdflatex -interaction=nonstopmode entrega_03.tex
+```
