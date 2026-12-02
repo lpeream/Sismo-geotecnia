@@ -886,6 +886,65 @@ tiene en cuenta DEEPSOIL (punto 5), con el que se comparan estos resultados.
 
 \section{Punto 4: sismos de análisis}
 
+\subsection{Justificación de la selección de registros sísmicos}
+
+Para realizar el análisis de respuesta sísmica de sitio en DEEPSOIL para la ciudad de Neiva,
+ ubicada en el Valle Superior del Magdalena, se seleccionó un conjunto de tres registros acelerográficos
+  que representan adecuadamente los distintos ambientes sismogénicos que controlan la amenaza sísmica 
+  de la región: fuentes corticales cercanas, fuentes corticales intermedias y fuentes lejanas de subducción. 
+  La selección priorizó la consistencia tectónica, el registro en perfiles de roca tipo B según la NSR-10, 
+  la independencia entre eventos y la calidad del ajuste espectral para minimizar la distorsión de las señales originales.
+
+Para caracterizar el escenario de \textbf{fuente cercana}, se escogió el registro RSN 5618 correspondiente al sismo 
+de Iwate, Japón (2008), registrado en la estación IWT010 ($M_w = 6.90$). Este evento presenta un mecanismo focal de 
+falla inversa (\textit{reverse}), lo que resulta plenamente coherente con el régimen tectónico compresivo de las fallas 
+corticales próximas a Neiva, tales como el sistema Algeciras--Garzón y las fallas del piedemonte. Con una distancia a la 
+ruptura de $R_{\mathrm{rup}} = 16.27\,\mathrm{km}$, la señal captura la alta demanda energética propia de campo cercano 
+sin incorporar pulsos extremos de ruptura directa. Adicionalmente, el registro fue tomado en un perfil de roca competente 
+($V_{s30} = 825.83\,\mathrm{m/s}$, roca tipo B) y obtuvo el mejor ajuste espectral del conjunto evaluado, presentando el menor 
+error cuadrático medio ($\mathrm{MSE} = 0.0553$) y un factor de escala muy cercano a la unidad ($0.7090$), lo cual preserva las 
+características intrínsecas del acelerograma durante el proceso de escalamiento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{../figuras/IWATE.png}
+    \caption{Sismo de Iwate, Japón (2008)}
+    \label{fig:iwate}
+\end{figure}
+
+Como representante de una \textbf{fuente cortical intermedia}, se seleccionó el registro RSN 1091 del sismo de Northridge-01 
+(1994), obtenido en la estación Vasquez Rocks Park. Al igual que el evento anterior, responde a un mecanismo de falla inversa 
+que mantiene la consistencia geológica con el ambiente compresivo regional, pero al provenir de un terremoto independiente evita 
+sesgos en la modelación numérica. Su distancia a la ruptura ($R_{\mathrm{rup}} = 23.64\,\mathrm{km}$) lo ubica dentro del rango 
+típico de fuentes corticales intermedias ($20\,\mathrm{km}$ a $60\,\mathrm{km}$). Asimismo, cuenta con una velocidad de onda de 
+corte representativa de roca tipo B ($V_{s30} = 996.43\,\mathrm{m/s}$) y ofrece un factor de escala moderado y cercano a la unidad 
+($1.4602$), superando a otras alternativas disponibles dentro del mismo rango de distancia.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{../figuras/NOTHR.png}
+    \caption{Sismo de Northridge, EE.UU. (1994)}
+    \label{fig:northridge}
+\end{figure}
+
+Finalmente, para incorporar la contribución de las \textbf{fuentes sismogénicas de subducción de campo lejano}, se seleccionó el 
+acelerograma del sismo de Iquique, Chile, ocurrido el 1 de abril de 2014 ($M_w = 8.2$), registrado en la estación Limón Verde 
+(LVC, componente N--S) a una distancia epicentral de $383.9\,\mathrm{km}$. Su elección se fundamenta en la analogía tectónica directa 
+con el entorno geodinámico colombiano, ya que ambos comparten el proceso de subducción de la placa de Nazca bajo la placa Sudamericana. 
+Su condición de fuente lejana ---evidenciada por una duración significativa prolongada ($D_{5\text{--}95} = 127.45\,\mathrm{s}$) y 
+un mayor contenido energético en periodos largos--- reproduce fielmente los efectos de propagación y atenuación esperados para los 
+sismos interplaca del margen Pacífico al arribar al Valle Superior del Magdalena.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{../figuras/IQUIQUE.png}
+    \caption{Sismo de Iquique, Chile (2014)}
+    \label{fig:iquique}
+\end{figure}
+
+En conjunto, la integración de estos tres registros garantiza una evaluación robusta y realista del perfil de suelo analizado, 
+abarcando desde las demandas de alta frecuencia asociadas a fallas locales hasta el comportamiento cíclico prolongado y la potencial 
+amplificación de ondas de baja frecuencia inducidas por eventos de subducción.
 
 \section{Punto 5: análisis en DEEPSOIL}
 
