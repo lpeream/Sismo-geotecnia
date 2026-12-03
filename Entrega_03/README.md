@@ -33,7 +33,7 @@ crudos del down hole están en `recursos/`.
     `Darendeli 2001 E2` (sensibilidad) los modelos de la arcilla; en
     `ZEEVAERT Modo 2` el análisis modal del informe (punto 3, n = 2 en P2, T
     ajustado por el método de la secante); `ZEEVAERT Modo 1` es la misma hoja
-    con n = 1 y no se usa en el informe.
+    con n = 1; se usa solo en la comparación con DEEPSOIL (punto 5) y en la licuación (punto 7).
   - `ZHAN-CURVAS.pdf`: Andrus et al. (2003), FHWA-SC-03-07, Tabla 3.3.
   - `Sismo Geotecnia.pdf`: apuntes de clase del PEER y DEEPSOIL.
   - `DATOS DOWN HOLE 2026.xlsx` (original, no se modifica), enunciado y
@@ -42,7 +42,15 @@ crudos del down hole están en `recursos/`.
 - `datos/sismos_peer/`: guía para buscar los sismos en el PEER (`GUIA_PEER.md`)
   y los espectros objetivo en roca para subir (.txt de 2 columnas), que genera
   `codigo/espectro_objetivo_peer.py`.
-- `datos/sismos/` y `datos/deepsoil/`: para los puntos 4 a 6.
+- `datos/sismos/`: los tres registros (RSN 5618 Iwate, RSN 1091 Northridge, Iquique GO01).
+- `datos/deepsoil/entradas/`: perfil, curvas y ajustes para rehacer el modelo en DEEPSOIL.
+- `datos/deepsoil/resultados/`: resultados de DEEPSOIL en CSV (perfiles, espectros,
+  desplazamientos, módulo G y factor de seguridad). Los Excel completos de DEEPSOIL
+  (decenas de MB) quedan en `datos/resultados/` y no se suben (`.gitignore`).
+- `codigo/postproceso_deepsoil.py` regenera los CSV desde esos Excel y `codigo/figuras_deepsoil.py`
+  dibuja las cuatro figuras de los puntos 5 a 7 (estilo de las gráficas de Excel); `zeevaert.py`,
+  `licuacion.py` y `nsr10_espectro.py` calculan el modal, la licuación con Zeevaert y el
+  espectro de la norma.
 - `figuras/`: figuras del informe (las `*_excel.png` salen de los Excel).
 - `informe/`: informe en LaTeX (`entrega_03.tex`, se edita directamente) y su PDF.
 
@@ -80,3 +88,23 @@ crudos del down hole están en `recursos/`.
   (2) `Granulometría` N4 y N6: D10 de M3 y M12 es 0.078 mm, no 0.8;
   (3) `Resumen clasificación` K: la columna "PI" es la línea A, 0.73(LL−20);
   (4) `Triaxial cíclico M5` I: τ = G·γ/100 (31.8 kPa en el primer ensayo).
+
+## DEEPSOIL y puntos 5 a 7 (hecho)
+
+- **Modelo:** lineal equivalente en el dominio de la frecuencia, 15 capas de arena (1 m) y
+  6 de arcilla (2.5 m), nivel freático en superficie, 15 iteraciones, deformación efectiva
+  0.65, sin presión de poros. Roca (semiespacio): Vs = 1000 m/s, 22 kN/m3, amortiguamiento 1 %;
+  son valores supuestos, no hay ensayos bajo los 30 m. Detalle en `datos/deepsoil/entradas/`.
+- **Registros:** Iwate (factor 0.709, PGA roca 0.160 g), Northridge (1.4602, 0.221 g) e
+  Iquique (1.0, 0.363 g). El de Iquique es el de la estación Chusmiza (GO01, componente N-S,
+  ~180 km), no Limón Verde; el punto 4 del informe ya está corregido.
+- **Resultados:** PGA en superficie 0.38, 0.57 y 0.85 g; deformación máxima en la arena
+  (14.5 m) 0.23, 0.42 y 0.68 %; pico espectral en 0.53, 0.39 y 0.57 s. El espectro NSR-10
+  (perfil D, Fv = 1.9) queda por debajo entre 0.2 y 0.7 s. FS < 1 en la arena de 3.5 a
+  15 m con los tres registros.
+- **Por confirmar en el grupo:** (1) el factor de escala de Iquique (se usó 1.0) y el
+  espectro objetivo con el que se escalaron los otros dos; (2) Fv = 1.9 (interpolado en la
+  tabla A.2.4-4 de la NSR-10); (3) la convergencia de Iwate y Northridge en DEEPSOIL
+  (Results > Check Convergence); (4) compilar el PDF con biber, porque el de `informe/`
+  es de la versión anterior al punto 5.
+
