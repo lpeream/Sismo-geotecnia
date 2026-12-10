@@ -43,6 +43,7 @@
 \addbibresource{biblio.bib}
 
 \setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}\setcounter{topnumber}{4}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{6}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
@@ -50,8 +51,8 @@
 \captionsetup{font=footnotesize,skip=3pt}
 \newcommand{\customtablecaption}[2]{%
     \refstepcounter{table}%
-    \caption*{#1. #2}%
-    \addcontentsline{lot}{table}{#1. #2}%
+    \caption*{Tabla \thetable. #2}%
+    \addcontentsline{lot}{table}{Tabla \thetable. #2}%
 }
 \renewcommand{\contentsname}{Índice de contenido}
 \renewcommand{\listtablename}{Índice de tablas}
@@ -122,7 +123,7 @@
     Sede Medellín\\[4pt]
     Facultad de Minas\\[4pt]
     Departamento de Ingeniería Civil\\[4pt]
-    Noviembre de 2026\par}
+    Diciembre de 2026\par}
     \vspace{0.3cm}
 \end{titlepage}
 
@@ -137,27 +138,11 @@
 \section{Introducción y metodología}
 
 Este informe evalúa la respuesta sísmica de un perfil de suelo de 30 m en
-Neiva, apoyado sobre roca. El movimiento en roca es el obtenido en la
-Entrega 2: PGA de 475 años de 0.196 $g$ y espectro de aceleración en roca
-con meseta de 0.481 $g$. Para el análisis de sitio los tres registros se escalan a un PGA de 0.25 $g$, el $A_a$ de la NSR-10 para Neiva.
+Neiva, apoyado sobre roca. El movimiento en roca es el del espectro de la
+NSR-10 para Neiva ($A_a=A_v=0.25$), y los tres registros de análisis se
+escalan a un PGA de 0.25 $g$.
 
-El trabajo sigue los siete puntos del enunciado:
-\begin{enumerate}
-    \item \textbf{Perfil estratigráfico:} clasificación y propiedades
-    dinámicas de cada estrato, a partir de los ensayos de campo y laboratorio.
-    \item \textbf{Curvas de degradación:} $G/G_{\max}$ y amortiguamiento
-    contra deformación cortante para cada estrato.
-    \item \textbf{Análisis modal de Zeevaert:} desplazamientos y módulo de
-    rigidez contra profundidad \parencite{zeevaert1983}.
-    \item \textbf{Sismos de análisis:} tres registros de fuente cercana,
-    intermedia y lejana.
-    \item \textbf{Análisis en DEEPSOIL:} desplazamientos y módulo de rigidez
-    contra profundidad, comparados con Zeevaert \parencite{deepsoil2020}.
-    \item \textbf{Espectro en superficie:} espectro de DEEPSOIL comparado con
-    el de la NSR-10 \parencite{nsr10}.
-    \item \textbf{Licuación:} potencial de licuación con el nivel freático en
-    superficie.
-\end{enumerate}
+El trabajo sigue los siete puntos del enunciado. Primero se definen el perfil estratigráfico y las propiedades dinámicas de cada estrato con los ensayos de campo y laboratorio (punto 1) y sus curvas de $G/G_{\max}$ y amortiguamiento (punto 2). Con eso se calculan los desplazamientos y el módulo de rigidez con el método modal de \textcite{zeevaert1983} (punto 3). Luego se escogen tres sismos, de fuente cercana, intermedia y lejana (punto 4), se corre el perfil en DEEPSOIL \parencite{deepsoil2020} y se compara con Zeevaert (punto 5), se compara el espectro en superficie con el de la NSR-10 \parencite{nsr10} (punto 6) y se evalúa la licuación con el nivel freático en superficie (punto 7).
 
 \section{Punto 1: perfil estratigráfico}
 
@@ -165,7 +150,7 @@ El trabajo sigue los siete puntos del enunciado:
 
 El sondeo P-1 tiene 30 m y los ensayos de la Tabla~\ref{tab:ensayos}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 1}{Ensayos de campo y laboratorio del sondeo P-1.}
 \label{tab:ensayos}
@@ -193,7 +178,7 @@ limosos, por lo que clasifican como SP-SM.
 La arcilla es CL y su plasticidad aumenta con la profundidad (LL de 26 a
 50\%); a 30 m ya es CH.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 2}{Clasificación de las muestras del sondeo P-1.}
 \label{tab:clasificacion}
@@ -215,32 +200,29 @@ P1-M30 & 30 & 24.1 & 0.0 & 6.5 & 93.5 & 50 & 23 & 27 & CH \\ \hline
 
 Hasta 12 m hay entre 37 y 47\% de grava, 43 a 52\% de arena y cerca de 10\%
 de finos; desde 16 m no hay grava y los finos superan el 83\%
-(Figuras~\ref{fig:granulometria} y~\ref{fig:textura}). La curva de P1-M3 no
-se ve porque coincide con la de P1-M12. En la arena la humedad es casi
+(Figuras~\ref{fig:granulometria} y~\ref{fig:textura}). En la arena la humedad es casi
 constante (20 a 23\%); en la arcilla llega a 36.6\% a 22 m, por encima del
 límite líquido (Figura~\ref{fig:humedad}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.75\linewidth]{../figuras/ensayos_granulometria_excel.png}
     \caption{Curvas granulométricas.}
     \label{fig:granulometria}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \begin{minipage}[b]{0.56\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{../figuras/ensayos_textura_excel.png}
-        \caption{Textura contra la profundidad.}
-        \label{fig:textura}
-    \end{minipage}\hfill
-    \begin{minipage}[b]{0.4\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{../figuras/ensayos_humedad_limites_excel.png}
-        \caption{Humedad y límites de Atterberg.}
-        \label{fig:humedad}
-    \end{minipage}
+    \includegraphics[width=0.65\linewidth]{../figuras/ensayos_textura_excel.png}
+    \caption{Textura contra la profundidad.}
+    \label{fig:textura}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{../figuras/ensayos_humedad_limites_excel.png}
+    \caption{Humedad y límites de Atterberg.}
+    \label{fig:humedad}
 \end{figure}
 
 \subsection{Consistencia a partir de los límites de Atterberg}
@@ -249,7 +231,7 @@ Con el índice de liquidez $I_L=(w-LP)/IP$ y el de consistencia
 $I_C=(LL-w)/IP$ (Tabla~\ref{tab:atterberg}): la arena es poco plástica y de
 firme a dura; la arcilla es blanda entre 16 y 22 m y más firme hacia el fondo.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 3}{Índices de liquidez y consistencia.}
 \label{tab:atterberg}
@@ -275,7 +257,7 @@ El criterio de falla fue el máximo esfuerzo desviador (Tabla~\ref{tab:cu}).
 La arena no tiene cohesión y la arcilla casi no tiene fricción, así que su
 resistencia es prácticamente la no drenada.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 4}{Parámetros de resistencia del triaxial CU.}
 \label{tab:cu}
@@ -301,7 +283,7 @@ una pendiente por estrato, con el cambio en 15 m, y la velocidad es
 $V=1/\text{pendiente}=\Delta z/\Delta t$ (Figuras~\ref{fig:dh_p}
 y~\ref{fig:dh_s}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \begin{minipage}[b]{0.49\linewidth}
         \centering
@@ -322,7 +304,7 @@ de rigidez a cortante $G_{\max}=\rho V_s^2$ de cada estrato
 (Tabla~\ref{tab:perfil}). Para la densidad se usa el peso unitario promedio
 de las muestras (Tabla~\ref{tab:gamma}) dividido entre la gravedad.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 5}{Peso unitario de las muestras.}
 \label{tab:gamma}
@@ -341,7 +323,7 @@ de las muestras (Tabla~\ref{tab:gamma}) dividido entre la gravedad.
 \textbf{Promedio estrato 2} & & & \textbf{18.7} \\ \hline
 \end{tabular}
 \end{table}
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 6}{Propiedades de los estratos.}
 \label{tab:perfil}
@@ -363,7 +345,7 @@ cerca de la superficie.
 Muestra P1-M5 (5 m, estrato 1) con 200 kPa de confinamiento
 (Tabla~\ref{tab:tc}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 7}{Resultados del triaxial cíclico, muestra P1-M5 (5 m).}
 \label{tab:tc}
@@ -388,7 +370,7 @@ Muestra P1-M5 (5 m, estrato 1) con 200 kPa de confinamiento
 Un ensayo por estrato: P1-M10 (10 m) con 200 kPa y P1-M20 (20 m) con 400 kPa
 (Tablas~\ref{tab:cr10} y~\ref{tab:cr20}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \begin{minipage}[t]{0.49\linewidth}
 \centering
@@ -428,9 +410,7 @@ Un ensayo por estrato: P1-M10 (10 m) con 200 kPa y P1-M20 (20 m) con 400 kPa
 
 \subsection{Perfil adoptado}
 
-\noindent
-\begin{minipage}[c]{0.55\linewidth}
-Dos estratos de 15 m (Figura~\ref{fig:perfil}): arena con grava y limo, y
+Dos estratos de 15 m: arena con grava y limo, y
 debajo arcilla. El límite va en 15 m porque ahí cambia la pendiente del down
 hole y a 16 m aparece la arcilla. La muestra de 30 m (CH) está en el límite
 con CL y se deja en el mismo estrato. La velocidad media en los 30 m
@@ -441,13 +421,6 @@ superiores es
 \approx216\ \text{m/s},
 \end{equation*}
 así que el perfil es tipo D según la NSR-10 (180 a 360 m/s).
-\end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}
-\centering
-\includegraphics[width=\linewidth]{../figuras/perfil_vs_excel.png}
-\captionof{figure}{Perfil de $V_s$.}
-\label{fig:perfil}
-\end{minipage}
 
 \section{Punto 2: curvas de degradación}
 
@@ -456,7 +429,7 @@ $G_{\max}$ del down hole (Tablas~\ref{tab:dinE1} y~\ref{tab:dinE2}). El primer
 punto de la columna resonante queda en 0.94 de $G_{\max}$ en los dos
 estratos, algo normal porque la muestra se altera al extraerla.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 10}{Parámetros dinámicos del estrato E1 (arena), $G_{\max}=42.66$ MPa.}
 \label{tab:dinE1}
@@ -481,7 +454,7 @@ Triaxial cíclico 5 m & 6 & 5 & 15.80 & 3.02 & 0.071 \\ \hline
 Triaxial cíclico 5 m & 7 & 10 & 16.50 & 1.41 & 0.033 \\ \hline
 \end{tabular}
 \end{table}
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 11}{Parámetros dinámicos del estrato E2 (arcilla), $G_{\max}=282.55$ MPa.}
 \label{tab:dinE2}
@@ -504,7 +477,7 @@ Columna resonante 20 m & 5 & 0.05 & 0.90 & 240.45 & 0.851 \\ \hline
 la curva queda completa con ellos y no hace falta completarla con curvas de la
 literatura (Figura~\ref{fig:curvaE1}).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.7\linewidth]{../figuras/curva_E1_excel.png}
     \caption{Curva de degradación y amortiguamiento del estrato 1.}
@@ -512,68 +485,34 @@ literatura (Figura~\ref{fig:curvaE1}).
 \end{figure}
 
 \textbf{Estrato 2.} La columna resonante solo llega a 0.05\,\%, así que la
-curva se completa con la literatura. Las curvas de \textcite{vucetic1991} no
-sirven: los puntos cruzan de la curva de IP $=15$ a la de IP $=100$
-(Figura~\ref{fig:vdG}), porque esas curvas no tienen en cuenta el confinamiento
-(400 kPa en el ensayo). Se usan dos modelos que sí lo tienen en cuenta:
-\textcite{darendeli2001} y el de Zhang, Andrus y Juang, publicado en
-\textcite{andrus2003}. Los dos usan
-$G/G_{\max}=1/\left[1+(\gamma/\gamma_r)^{\alpha}\right]$ y cambian en la
-forma de calcular $\gamma_r$, $\alpha$ y $D$:
-\begin{itemize}\setlength{\itemsep}{1pt}
-    \item Darendeli: $\gamma_r=(0.0352+0.0010\,\text{IP}\,\text{OCR}^{0.3246})
-    (\sigma'_m/P_a)^{0.3483}$, $\alpha=0.919$ y
-    $D=b\,(G/G_{\max})^{0.1}D_{\text{Masing}}+D_{\min}$.
-    \item Zhang: $\gamma_r=\gamma_{r1}(\sigma'_m/P_a)^{k}$,
-    $D_{\min}=D_{\min 1}(\sigma'_m/P_a)^{-k/2}$ y
-    $D=D_{\min}+12.2(G/G_{\max})^2-34.2\,G/G_{\max}+22.0$, con $\gamma_{r1}$,
-    $\alpha$, $k$ y $D_{\min 1}$ de la Tabla 3.3 de \textcite{andrus2003}
-    según la edad geológica y el IP.
-\end{itemize}
+curva se completa con el modelo de Zhang, Andrus y Juang, publicado en
+\textcite{andrus2003}, que tiene en cuenta el confinamiento (400 kPa en el
+ensayo). El modelo da la degradación y el amortiguamiento con:
+\begin{align*}
+    \frac{G}{G_{\max}}&=\frac{1}{1+(\gamma/\gamma_r)^{\alpha}}, &
+    \gamma_r&=\gamma_{r1}\left(\frac{\sigma'_m}{P_a}\right)^{k},\\[4pt]
+    D&=D_{\min}+12.2\left(\frac{G}{G_{\max}}\right)^2-34.2\,\frac{G}{G_{\max}}+22.0, &
+    D_{\min}&=D_{\min 1}\left(\frac{\sigma'_m}{P_a}\right)^{-k/2},
+\end{align*}
+donde $\gamma_{r1}$, $\alpha$, $k$ y $D_{\min 1}$ salen de la Tabla 3.3 de
+\textcite{andrus2003} según la edad geológica y el IP. Los valores usados
+están en la Tabla~\ref{tab:paramE2}.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.55\linewidth]{../figuras/vucetic_dobry_G_E2_excel.png}
-    \caption{Estrato 2: $G/G_{\max}$ y Vucetic y Dobry (1991).}
-    \label{fig:vdG}
-\end{figure}
-
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
-\customtablecaption{Tabla 12}{Parámetros de los modelos para el estrato 2 y su justificación.}
+\customtablecaption{Tabla 12}{Parámetros del modelo de Zhang para el estrato 2 (Holoceno).}
 \label{tab:paramE2}
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{|l|c|c|p{9.2cm}|}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
 \hline
-\thead{Parámetro} & \thead{Darendeli} & \thead{Zhang} & \thead{Justificación} \\
+\thead{$G_{\max}$\\(MPa)} & \thead{IP\\(\%)} & \thead{$\sigma'_m$\\(kPa)} & \thead{$P_a$\\(kPa)} & \thead{$\gamma_{r1}$\\(\%)} & \thead{$k$} & \thead{$\alpha$} & \thead{$D_{\min 1}$\\(\%)} & \thead{$\gamma_r$\\(\%)} & \thead{$D_{\min}$\\(\%)} \\
 \hline
-$G_{\max}$ (MPa) & 282.5 & 282.5 & Down hole del estrato 2 (Tabla~\ref{tab:perfil}). \\ \hline
-IP (\%) & 18 & 18 & Promedio de las cuatro muestras del estrato (11, 16, 17 y 27\,\%). \\ \hline
-$\sigma'_m$ (kPa) & 400 & 400 & Confinamiento de la columna resonante, para comparar la curva con
-los mismos ensayos. En campo, a 20 m, $\sigma'_m\approx118$ kPa (nivel freático en
-superficie y $K_0=0.5$): $\gamma_r$ baja a 0.126\,\% con Zhang y a 0.056\,\% con Darendeli. \\ \hline
-$P_a$ (kPa) & 101.3 & 100 & Presión de referencia de cada autor. \\ \hline
-OCR & 1 & -- & Arcilla blanda (Tabla~\ref{tab:atterberg}); se toma normalmente consolidada. \\ \hline
-$N$ (ciclos) & 10 & -- & Número de ciclos típico de un sismo; valor por defecto de DEEPSOIL. \\ \hline
-$f$ (Hz) & 1 & -- & Frecuencia típica de un sismo; valor por defecto de DEEPSOIL. \\ \hline
-Edad geológica & -- & Holoceno & Arcilla blanda, húmeda y sin cementar, como un aluvión reciente del
-valle del Magdalena (Cuaternario). Es además la edad que mejor se ajusta a los ensayos
-(error RMSE de 0.054, contra 0.108 del Terciario y 0.153 del Pleistoceno). \\ \hline
-$\gamma_{r1}$ (\%) & -- & 0.122 & Tabla 3.3, Holoceno, interpolado entre IP $=15$ y 30. \\ \hline
-$k$ & -- & 0.183 & Tabla 3.3, Holoceno, interpolado. \\ \hline
-$D_{\min 1}$ (\%) & -- & 1.33 & Tabla 3.3, Holoceno, interpolado. \\ \hline
-$\alpha$ & 0.919 & 0.962 & Darendeli: constante del modelo. Zhang: Tabla 3.3 interpolado. \\ \hline
-$b$ & 0.620 & -- & $0.6329-0.0057\ln N$ \parencite{darendeli2001}. \\ \hline
-$\gamma_r$ (\%) & 0.086 & 0.158 & Calculado con las ecuaciones de cada modelo. \\ \hline
-$D_{\min}$ (\%) & 0.69 & 1.17 & Calculado. No se usa el 0.02\,\% medido: la columna resonante
-trabaja a frecuencias y números de ciclos mucho mayores que un sismo, y por eso
-\textcite{andrus2003} calibran $D_{\min}$ solo con corte torsional. \\ \hline
-RMSE de $G/G_{\max}$ & 0.116 & 0.054 & Error cuadrático medio contra los cinco puntos de la columna resonante. \\ \hline
+282.5 & 18 & 400 & 100 & 0.122 & 0.183 & 0.962 & 1.33 & 0.158 & 1.17 \\ \hline
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \begin{minipage}[b]{0.49\linewidth}
         \centering
@@ -587,72 +526,36 @@ RMSE de $G/G_{\max}$ & 0.116 & 0.054 & Error cuadrático medio contra los cinco 
     \label{fig:zhangE2}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \begin{minipage}[b]{0.49\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{../figuras/darendeli_G_E2_excel.png}
-    \end{minipage}\hfill
-    \begin{minipage}[b]{0.49\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{../figuras/darendeli_D_E2_excel.png}
-    \end{minipage}
-    \caption{Estrato 2: ensayos y modelo de Darendeli (2001).}
-    \label{fig:darendeliE2}
-\end{figure}
+Se adopta el modelo de Zhang con edad Holoceno
+(Figura~\ref{fig:zhangE2} y Tabla~\ref{tab:curvaE2}). La curva degrada y
+amortigua algo más que la columna resonante, así que es conservadora.
 
-\textbf{Curva adoptada.} Se adopta Zhang, Holoceno (Figura~\ref{fig:zhangE2} y
-Tabla~\ref{tab:curvaE2}), porque es la que mejor se ajusta a los ensayos.
-Darendeli (Figura~\ref{fig:darendeliE2}) degrada más y sirve como caso de
-sensibilidad en DEEPSOIL. Las dos curvas degradan y amortiguan más que la
-muestra, así que son conservadoras.
-
-\textbf{Aplicabilidad a suelos colombianos.} Los dos modelos son empíricos y no
-incluyen suelos colombianos. Darendeli se calibró con unas 110 muestras de EE.
-UU. (sobre todo California y Carolina del Sur) y Taiwán; Zhang, con 122
-muestras de Carolina del Sur. Por eso tienen estas restricciones:
-\begin{itemize}\setlength{\itemsep}{1pt}
-    \item Valen para suelos parecidos a los de su base de datos: arenas, limos
-    y arcillas no cementados de plasticidad baja a media. La arcilla CL de
-    Neiva (IP de 11 a 27) está en ese rango. No valen para suelos volcánicos,
-    residuales tropicales o con estructura, que se comportan distinto.
-    \item Los valores del Holoceno de la Tabla 3.3 salen de solo 6 muestras, y
-    los autores los marcan como tentativos.
-    \item Por encima de 0.05\,\% no hay ensayos para comprobar la curva, y
-    \textcite{andrus2003} advierten que a deformaciones grandes el modelo
-    tiende a subestimar $G/G_{\max}$ y a sobrestimar $D$.
-\end{itemize}
-Por eso las curvas se comparan con los ensayos del sitio antes de usarlas, y
-Darendeli se mantiene como caso de sensibilidad.
-
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
-\customtablecaption{Tabla 13}{Curvas del estrato 2 para DEEPSOIL (adoptada: Zhang, Holoceno).}
+\customtablecaption{Tabla 13}{Curva del estrato 2 para DEEPSOIL (Zhang, Holoceno).}
 \label{tab:curvaE2}
 \footnotesize
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|c|c|c|c|c|}
+\begin{tabular}{|c|c|c|}
 \hline
-\multirow{2}{*}{\thead{$\gamma$ (\%)}} & \multicolumn{2}{c|}{\thead{Zhang, Holoceno (adoptada)}} & \multicolumn{2}{c|}{\thead{Darendeli (sensibilidad)}} \\
-\cline{2-5}
- & \thead{$G/G_{\max}$} & \thead{$D$ (\%)} & \thead{$G/G_{\max}$} & \thead{$D$ (\%)} \\
+\thead{$\gamma$ (\%)} & \thead{$G/G_{\max}$} & \thead{$D$ (\%)} \\
 \hline
-0.0001 & 0.999 & 1.18 & 0.998 & 0.71 \\ \hline
-0.0002 & 0.998 & 1.19 & 0.996 & 0.73 \\ \hline
-0.0005 & 0.996 & 1.21 & 0.991 & 0.77 \\ \hline
-0.001 & 0.992 & 1.25 & 0.984 & 0.85 \\ \hline
-0.002 & 0.985 & 1.32 & 0.969 & 1.00 \\ \hline
-0.005 & 0.965 & 1.53 & 0.932 & 1.44 \\ \hline
-0.01 & 0.934 & 1.87 & 0.878 & 2.13 \\ \hline
-0.02 & 0.879 & 2.53 & 0.792 & 3.36 \\ \hline
-0.05 & 0.751 & 4.37 & 0.622 & 6.20 \\ \hline
-0.1 & 0.608 & 6.89 & 0.465 & 9.27 \\ \hline
-0.2 & 0.443 & 10.42 & 0.315 & 12.72 \\ \hline
-0.5 & 0.248 & 15.45 & 0.165 & 16.83 \\ \hline
-1 & 0.145 & 18.48 & 0.095 & 19.06 \\ \hline
-2 & 0.080 & 20.52 & 0.052 & 20.38 \\ \hline
-5 & 0.035 & 22.00 & 0.023 & 20.91 \\ \hline
-10 & 0.018 & 22.56 & 0.012 & 20.62 \\ \hline
+0.0001 & 0.999 & 1.18 \\ \hline
+0.0002 & 0.998 & 1.19 \\ \hline
+0.0005 & 0.996 & 1.21 \\ \hline
+0.001 & 0.992 & 1.25 \\ \hline
+0.002 & 0.985 & 1.32 \\ \hline
+0.005 & 0.965 & 1.53 \\ \hline
+0.01 & 0.934 & 1.87 \\ \hline
+0.02 & 0.879 & 2.53 \\ \hline
+0.05 & 0.751 & 4.37 \\ \hline
+0.1 & 0.608 & 6.89 \\ \hline
+0.2 & 0.443 & 10.42 \\ \hline
+0.5 & 0.248 & 15.45 \\ \hline
+1 & 0.145 & 18.48 \\ \hline
+2 & 0.080 & 20.52 \\ \hline
+5 & 0.035 & 22.00 \\ \hline
+10 & 0.018 & 22.56 \\ \hline
 \end{tabular}
 \end{table}
 
@@ -660,60 +563,37 @@ Darendeli se mantiene como caso de sensibilidad.
 
 \subsection{Procedimiento}
 
-La metodología es un método iterativo propuesto por \textcite{zeevaert1983}:
-el depósito se trata como una viga de cortante sobre roca y, con las
-propiedades dinámicas halladas antes, se obtienen el periodo de vibración y la
-variación de los desplazamientos $\delta$ y de los esfuerzos cortantes $\tau$
-con la profundidad. Los cálculos están en la hoja ``ZEEVAERT Modo 2'' del
-libro de Excel.
+El método de \textcite{zeevaert1983} trata el depósito como una viga de
+cortante sobre roca. El suelo se divide en subestratos de $d_i=1$ m (15 por
+estrato) y se siguen estos pasos:
 
 \begin{enumerate}\setlength{\itemsep}{2pt}
-    \item Se calcula el periodo de vibración en función de los espesores y de
-    las velocidades de onda cortante de los estratos. Como el perfil tiene dos
-    estratos, se usa $n=2$:
+    \item Periodo y frecuencia angular. Como el perfil tiene dos estratos, se
+    usa $n=2$:
     \begin{equation}
-        T_n=\frac{4}{2n-1}\sum\frac{d_i}{V_{si}}
+        T_n=\frac{4}{2n-1}\sum\frac{d_i}{V_{si}},\qquad \omega_n=\frac{2\pi}{T_n}
     \end{equation}
-    \item Se calcula la frecuencia angular del sistema:
+    \item Constantes de cada subestrato:
     \begin{equation}
-        \omega_n=\frac{2\pi}{T_n}
+        N_i=\frac{\rho_i d_i^2\omega_n^2}{4G_i},\qquad
+        A_i=\frac{1-N_i}{1+N_i},\qquad
+        B_i=\frac{d_i}{(1+N_i)\,G_i},\qquad
+        C_i=0.5\,\rho_i d_i\omega_n^2
     \end{equation}
-    \item El suelo se divide en subestratos de $d_i=1$ m (30 en total, 15 por
-    estrato) y para cada uno se calculan:
+    \item Desde la superficie, con $\tau_0=0$ y $\delta_0=A_aF_ag/\omega_n^2$,
+    se avanza hasta la roca con:
     \begin{equation}
-        N_i=\frac{\rho_i\,d_i^2\,\omega_n^2}{4G_i}
-    \end{equation}
-    \begin{equation}
-        A_i=\frac{1-N_i}{1+N_i}
-    \end{equation}
-    \begin{equation}
-        B_i=\frac{1}{1+N_i}\cdot\frac{d_i}{G_i}
-    \end{equation}
-    \begin{equation}
-        C_i=0.5\,\rho_i\,d_i\,\omega_n^2
-    \end{equation}
-    \item Los cálculos van desde la superficie hasta la roca, a 30 m. En
-    superficie el esfuerzo cortante es cero y el desplazamiento es el máximo:
-    \begin{equation}
-        \tau_0=0,\qquad \delta_{\max}=\frac{A_a\,F_a\,g}{\omega_n^2}
-    \end{equation}
-    \item Los desplazamientos horizontales y los esfuerzos cortantes de cada
-    subestrato se calculan con:
-    \begin{equation}
-        \delta_{i+1}=A_i\,\delta_i-B_i\,\tau_i
-    \end{equation}
-    \begin{equation}
+        \delta_{i+1}=A_i\,\delta_i-B_i\,\tau_i,\qquad
         \tau_{i+1}=C_i\,(\delta_i+\delta_{i+1})+\tau_i
     \end{equation}
-    \item En la roca el desplazamiento debe ser cero. Con el $T_n$ de la
-    ecuación (1) no lo es, porque esa ecuación es exacta solo para un estrato
-    homogéneo. Por eso $T$ se corrige con el método de la secante hasta que
-    $r=\delta_{30}/\delta_0=0$:
+    \item En la roca $\delta$ debe ser cero. La ecuación (1) solo es exacta
+    para un estrato homogéneo, así que $T$ se corrige con el método de la
+    secante hasta que $r=\delta_{30}/\delta_0=0$:
     \begin{equation}
         T_{k+1}=T_k-r_k\,\frac{T_k-T_{k-1}}{r_k-r_{k-1}},\qquad T_1=0.9\,T_0
     \end{equation}
-    \item La distorsión angular de cada subestrato es
-    $\gamma_i=(\delta_i-\delta_{i+1})/d_i$.
+    Con este perfil el periodo pasa de 0.185 a 0.175 s en cinco iteraciones.
+    La distorsión de cada subestrato es $\gamma_i=(\delta_i-\delta_{i+1})/d_i$.
 \end{enumerate}
 
 \subsection{Parámetros del suelo}
@@ -731,7 +611,7 @@ libro de Excel.
     (Tabla~\ref{tab:perfil}); $\rho=\gamma_h/g$ y $G_0=\rho V_s^2$.
 \end{itemize}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 14}{Datos por estrato y constantes de los subestratos.}
 \label{tab:zeevaertDatos}
@@ -746,28 +626,9 @@ libro de Excel.
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
-\centering
-\customtablecaption{Tabla 15}{Convergencia del periodo por el método de la secante.}
-\label{tab:zeevaertSecante}
-\footnotesize
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|c|c|c|c|c|}
-\hline
-\thead{Iteración $k$} & \thead{$T_k$ (s)} & \thead{$\omega_k$ (rad/s)} & \thead{$\delta_{30}/\delta_0$} & \thead{$|T_k-T_{k-1}|$ (s)} \\
-\hline
-0 (ec. 1) & 0.1853 & 33.91 & $-0.153$ & -- \\ \hline
-1 & 0.1668 & 37.68 & 0.135 & 0.0185 \\ \hline
-2 & 0.1754 & 35.82 & $-0.003$ & 0.0087 \\ \hline
-3 & 0.1752 & 35.86 & $-1.6\times10^{-5}$ & $1.9\times10^{-4}$ \\ \hline
-4 & 0.1752 & 35.86 & $6.4\times10^{-9}$ & $9.9\times10^{-7}$ \\ \hline
-5 & 0.1752 & 35.86 & $-1.3\times10^{-14}$ & $4.1\times10^{-10}$ \\ \hline
-\end{tabular}
-\end{table}
-
 \subsection{Resultados}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 16}{Resumen del análisis de Zeevaert.}
 \label{tab:zeevaertRes}
@@ -789,7 +650,7 @@ $|\gamma|_{\max}$ estrato 2 (\%) & 0.021 (29 -- 30 m) \\ \hline
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_delta.png}\hfill
     \includegraphics[width=0.32\linewidth]{../figuras/zeevaert_m2_tau.png}\hfill
@@ -798,7 +659,7 @@ $|\gamma|_{\max}$ estrato 2 (\%) & 0.021 (29 -- 30 m) \\ \hline
     \label{fig:zeevaert}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 17}{Desplazamiento, esfuerzo cortante y distorsión angular en profundidad ($T=0.175$ s).}
 \label{tab:zeevaertPerfil}
@@ -839,65 +700,64 @@ El periodo de vibración es 0.175 s, un 5\,\% menor que el de la ecuación (1). 
 
 \subsection{Justificación de la selección de registros sísmicos}
 
-Para realizar el análisis de respuesta sísmica de sitio en DEEPSOIL para la ciudad de Neiva,
- ubicada en el Valle Superior del Magdalena, se seleccionó un conjunto de tres registros acelerográficos
-  que representan adecuadamente los distintos ambientes sismogénicos que controlan la amenaza sísmica 
-  de la región: fuentes corticales cercanas, fuentes corticales intermedias y fuentes lejanas de subducción. 
-  La selección priorizó la consistencia tectónica, el registro en perfiles de roca tipo B según la NSR-10, 
-  la independencia entre eventos y la calidad del ajuste espectral para minimizar la distorsión de las señales originales.
+La amenaza sísmica de Neiva viene de tres tipos de fuente: fallas corticales
+cercanas, fallas corticales a distancia intermedia y la subducción, que está
+lejos. Se tomó un registro para cada una. Los tres se registraron en roca
+tipo B de la NSR-10, son de sismos distintos y se escogieron entre los que
+mejor se ajustaban al espectro, para que el escalamiento cambiara poco la
+señal original.
 
-Para caracterizar el escenario de \textbf{fuente cercana}, se escogió el registro RSN 5618 correspondiente al sismo 
-de Iwate, Japón (2008), registrado en la estación IWT010 ($M_w = 6.90$). Este evento presenta un mecanismo focal de 
-falla inversa (\textit{reverse}), lo que resulta plenamente coherente con el régimen tectónico compresivo de las fallas 
-corticales próximas a Neiva, tales como el sistema Algeciras--Garzón y las fallas del piedemonte. Con una distancia a la 
-ruptura de $R_{\mathrm{rup}} = 16.27\,\mathrm{km}$, la señal captura la alta demanda energética propia de campo cercano 
-sin incorporar pulsos extremos de ruptura directa. Adicionalmente, el registro fue tomado en un perfil de roca competente 
-($V_{s30} = 825.83\,\mathrm{m/s}$, roca tipo B) y obtuvo el mejor ajuste espectral del conjunto evaluado, presentando el menor 
-error cuadrático medio ($\mathrm{MSE} = 0.0553$) y un factor de escala muy cercano a la unidad ($0.7090$), lo cual preserva las 
-características intrínsecas del acelerograma durante el proceso de escalamiento.
+Para la fuente cercana se usó el registro RSN 5618 del sismo de
+Iwate, Japón (2008, $M_w=6.9$), tomado en la estación IWT010. Es un sismo de
+falla inversa, el mismo mecanismo compresivo de las fallas corticales
+cercanas a Neiva, como el sistema Algeciras--Garzón y las fallas del
+piedemonte. La distancia a la ruptura es de 16.27 km: es campo cercano, pero
+el registro no tiene pulsos extremos de ruptura directa. La estación está en roca
+($V_{s30}=825.83$ m/s, tipo B) y fue el registro de mejor ajuste del conjunto
+evaluado (MSE $=0.0553$, factor de escala de 0.709).
 
-\begin{figure}[H]
+Para la fuente cortical intermedia se usó el registro RSN 1091 del
+sismo de Northridge (1994, $M_w=6.69$), en la estación Vasquez Rocks Park.
+También es de falla inversa, pero es otro sismo, así que los dos registros
+corticales no repiten el mismo evento. Su distancia a la ruptura, 23.64 km,
+está en el rango de 20 a 60 km que se tomó como intermedio; la estación está
+en roca tipo B ($V_{s30}=996.43$ m/s) y el factor de escala fue de 1.46.
+
+Para la subducción, fuente lejana, se usó el sismo de Iquique,
+Chile (1 de abril de 2014, $M_w=8.2$), registrado en la estación Chusmiza
+(GO01, componente N--S), a unos 180 km del epicentro. En Chile, como en
+Colombia, la placa de Nazca subduce bajo la Suramericana. El registro es
+largo ($D_{5\text{--}95}\approx98$ s) y tiene más energía en periodos largos,
+que es lo que se espera de un sismo de subducción cuando llega al Valle
+Superior del Magdalena. En la Figura~\ref{fig:registrosPeer} están los tres
+registros originales.
+
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.55\linewidth]{../figuras/IWATE.png}
-    \caption{Sismo de Iwate, Japón (2008)}
-    \label{fig:iwate}
-\end{figure}
-
-Como representante de una \textbf{fuente cortical intermedia}, se seleccionó el registro RSN 1091 del sismo de Northridge-01 
-(1994), obtenido en la estación Vasquez Rocks Park. Al igual que el evento anterior, responde a un mecanismo de falla inversa 
-que mantiene la consistencia geológica con el ambiente compresivo regional, pero al provenir de un terremoto independiente evita 
-sesgos en la modelación numérica. Su distancia a la ruptura ($R_{\mathrm{rup}} = 23.64\,\mathrm{km}$) lo ubica dentro del rango 
-típico de fuentes corticales intermedias ($20\,\mathrm{km}$ a $60\,\mathrm{km}$). Asimismo, cuenta con una velocidad de onda de 
-corte representativa de roca tipo B ($V_{s30} = 996.43\,\mathrm{m/s}$) y ofrece un factor de escala moderado y cercano a la unidad 
-($1.4602$), superando a otras alternativas disponibles dentro del mismo rango de distancia.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.55\linewidth]{../figuras/NOTHR.png}
-    \caption{Sismo de Northridge, EE.UU. (1994)}
-    \label{fig:northridge}
-\end{figure}
-
-Finalmente, para incorporar la contribución de las \textbf{fuentes sismogénicas de subducción de campo lejano}, se seleccionó el 
-acelerograma del sismo de Iquique, Chile, ocurrido el 1 de abril de 2014 ($M_w = 8.2$), registrado en la estación Chusmiza 
-(GO01, componente N--S) a una distancia epicentral cercana a $180\,\mathrm{km}$. Su elección se fundamenta en la analogía tectónica directa 
-con el entorno geodinámico colombiano, ya que ambos comparten el proceso de subducción de la placa de Nazca bajo la placa Sudamericana. 
-Su condición de fuente lejana ---evidenciada por una duración significativa prolongada ($D_{5\text{--}95} \approx 98\,\mathrm{s}$) y 
-un mayor contenido energético en periodos largos--- reproduce los efectos de propagación y atenuación esperados para los 
-sismos de subducción del margen Pacífico al arribar al Valle Superior del Magdalena.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.55\linewidth]{../figuras/IQUIQUE.png}
-    \caption{Sismo de Iquique, Chile (2014)}
-    \label{fig:iquique}
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../figuras/IWATE.png}\par\smallskip
+        {\footnotesize (a) Iwate, Japón (2008)}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../figuras/NOTHR.png}\par\smallskip
+        {\footnotesize (b) Northridge, EE.\,UU. (1994)}
+    \end{minipage}\par\medskip
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{../figuras/IQUIQUE.png}\par\smallskip
+        {\footnotesize (c) Iquique, Chile (2014)}
+    \end{minipage}
+    \caption{Registros originales en DEEPSOIL: aceleración, velocidad, desplazamiento, intensidad de Arias, espectro y Fourier.}
+    \label{fig:registrosPeer}
 \end{figure}
 
 \subsection{Escalamiento a la aceleración de diseño}
 
-Los tres registros se escalan para que tengan la misma aceleración pico en roca, $A_a=0.25$, que es la que da la NSR-10 para Neiva y de la que parte el método de Zeevaert. Así la diferencia entre sus respuestas viene solo del contenido de frecuencias y de la duración, no de la amplitud. El escalamiento se hizo en DEEPSOIL (opción \textit{Scale}, a 0.25 g) sobre los registros ya seleccionados y los acelerogramas resultantes entran como movimiento en afloramiento rocoso (Tabla~\ref{tab:escalado} y Figura~\ref{fig:escalados}).
+Los tres registros se escalan a la misma aceleración pico en roca, $A_a=0.25$, que es la de la NSR-10 para Neiva y la misma de la que parte Zeevaert. Se escalaron en DEEPSOIL (opción \textit{Scale}, a 0.25 g) y entran como movimiento en afloramiento rocoso (Tabla~\ref{tab:escalado} y Figura~\ref{fig:escalados}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 18}{Registros de análisis y escalamiento a $A_a=0.25$.}
 \label{tab:escalado}
@@ -913,7 +773,7 @@ Iquique & Lejana & 8.2 & 0.363 & 0.69 & 0.25 & 564 \\ \hline
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{../figuras/registros_escalados.png}
     \caption{Acelerogramas escalados a 0.25 g (izquierda) y sus espectros de respuesta con 5\,\% de amortiguamiento, junto al espectro en roca de la NSR-10 (derecha).}
@@ -922,19 +782,17 @@ Iquique & Lejana & 8.2 & 0.363 & 0.69 & 0.25 & 564 \\ \hline
 
 Después de escalar, los espectros tienen el mismo valor en periodo corto (0.25 g) y se separan en el resto. Iwate (fuente cercana) tiene una meseta entre 0.1 y 0.4 s de 0.6 a 0.8 g, parecida a la de la norma. Northridge concentra la energía en un pico de 1.3 g cerca de 0.4 s y dura solo 40 s. Iquique (fuente lejana) tiene un pico más bajo (0.86 g a 0.44 s), menos energía que los otros dos en periodos cortos y también en periodos mayores a 0.9 s, y es el más largo (564 s). Para $T>0.8$ s los tres quedan cerca o por debajo del espectro de la norma.
 
-En conjunto, la integración de estos tres registros garantiza una evaluación robusta y realista del perfil de suelo analizado, 
-abarcando desde las demandas de alta frecuencia asociadas a fallas locales hasta el comportamiento cíclico prolongado y la potencial 
-amplificación de ondas de baja frecuencia inducidas por eventos de subducción.
+Con los tres registros quedan cubiertos el movimiento corto y de alta frecuencia de una falla cercana y el movimiento largo, con muchos ciclos y más energía en periodos largos, de la subducción.
 
 \section{Punto 5: análisis en DEEPSOIL}
 
 \subsection{Modelo}
 
-El perfil se modeló en DEEPSOIL (versión 6.1) \parencite{deepsoil2020} como una columna unidimensional con análisis lineal equivalente en el dominio de la frecuencia (Tabla~\ref{tab:dsModelo}). Se usaron los datos de los puntos 1 y 2: la arena se dividió en 15 capas de 1 m y la arcilla en 6 capas de 2.5 m, cada una con la curva de su estrato (Tablas~\ref{tab:dinE1} y~\ref{tab:curvaE2}) y con el peso unitario y la $V_s$ de la Tabla~\ref{tab:dsCapas}. El nivel freático está en superficie. Los tres registros del punto 4, ya escalados a 0.25 g, entran como movimiento en afloramiento rocoso, aplicado sobre un semiespacio elástico.
+El perfil se modeló en DEEPSOIL (versión 6.1) \parencite{deepsoil2020} como una columna unidimensional con análisis lineal equivalente en el dominio de la frecuencia (Tabla~\ref{tab:dsModelo}). Se usaron los datos de los puntos 1 y 2: la arena se dividió en 15 capas de 1 m y la arcilla en 6 capas de 2.5 m, cada una con la curva de su estrato (Tablas~\ref{tab:dinE1} y~\ref{tab:curvaE2}) y con el peso unitario y la $V_s$ de la Tabla~\ref{tab:dsCapas}. El nivel freático está en superficie. Los tres registros del punto 4, ya escalados a 0.25 g, entran como movimiento en afloramiento rocoso.
 
 La discretización se verificó con la frecuencia máxima que resuelve cada capa, $f=V_s/(4h)$: 37.5 Hz en la arena y 38.5 Hz en la arcilla, dentro del rango de 20 a 60 Hz en que DEEPSOIL interpola bien. Con la rigidez degradada la arena a 14.5 m baja a unos 25 Hz, que sigue en el rango. Si una capa quedara fuera de ese rango habría que subdividirla; con esta discretización no fue necesario.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 19}{Parámetros del modelo en DEEPSOIL.}
 \label{tab:dsModelo}
@@ -949,14 +807,13 @@ Capas & 15 de arena (1 m) y 6 de arcilla (2.5 m), más una capa de roca \\ \hlin
 Curvas $G/G_{max}$ y $D$ & Cargadas punto a punto en cada capa. Arena: ensayos (Tabla~\ref{tab:dinE1}). Arcilla: Zhang, Holoceno (Tabla~\ref{tab:curvaE2}) \\ \hline
 Nivel freático & En superficie \\ \hline
 Movimiento de entrada & Tres registros escalados a PGA de 0.25 g, en afloramiento rocoso \\ \hline
-Roca (semiespacio elástico) & $V_s=1\,000$ m/s, $\gamma=22$ kN/m$^3$ y amortiguamiento de 1\,\%. Son valores supuestos: no hay ensayos bajo los 30 m \\ \hline
 Iteraciones y deformación efectiva & 15 iteraciones, con deformación efectiva de $0.65\,\gamma_{max}$ (sismo de diseño de magnitud 7.5) \\ \hline
 Amortiguamiento & Independiente de la frecuencia \\ \hline
 Presión de poros & No se modela; la licuación se evalúa en el punto 7 con esfuerzos cíclicos \\ \hline
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 20}{Propiedades de cada capa del modelo en DEEPSOIL (valores a la mitad de la capa, con el nivel freático en superficie).}
 \label{tab:dsCapas}
@@ -996,9 +853,9 @@ Presión de poros & No se modela; la licuación se evalúa en el punto 7 con esf
 
 \subsection{Resultados}
 
-La Tabla~\ref{tab:dsResumen} resume las tres corridas y la Figura~\ref{fig:ds4} muestra, con la profundidad, el desplazamiento relativo a la roca, el módulo de rigidez, la deformación y el esfuerzo cortante de cada una. En las Figuras~\ref{fig:dsIwate} a~\ref{fig:dsIquique} están las salidas de DEEPSOIL de cada registro y en la Figura~\ref{fig:dsConvergencia} la convergencia del cálculo.
+La Tabla~\ref{tab:dsResumen} resume las tres corridas y la Figura~\ref{fig:ds4} muestra, con la profundidad, el desplazamiento relativo a la roca, el módulo de rigidez, la deformación y el esfuerzo cortante. Las Figuras~\ref{fig:dsIwate} a~\ref{fig:dsIquique} son las salidas de DEEPSOIL de cada registro y la Figura~\ref{fig:dsConvergencia} la convergencia del cálculo.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 21}{Resultados principales de DEEPSOIL (PGA en roca de 0.25 g en los tres casos).}
 \label{tab:dsResumen}
@@ -1006,32 +863,30 @@ La Tabla~\ref{tab:dsResumen} resume las tres corridas y la Figura~\ref{fig:ds4} 
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
 \hline
-\thead{Registro} & \thead{$M_w$} & \thead{PGA\\superficie\\(g)} & \thead{Amplifi-\\cación} & \thead{$\delta$\\superficie\\(mm)} & \thead{$\gamma_{max}$\\arena\\(\%)} & \thead{$\gamma_{max}$\\arcilla\\(\%)} & \thead{$T$ del\\pico (s)} & \thead{Amplitud\\Fourier} \\
+\thead{Registro} & \thead{$M_w$} & \thead{PGA\\superficie\\(g)} & \thead{Amplifi-\\cación} & \thead{$\delta$\\superficie\\(mm)} & \thead{$\gamma_{max}$\\arena\\(\%)} & \thead{$\gamma_{max}$\\arcilla\\(\%)} & \thead{$T$ del\\modo 2 (s)} & \thead{Amplitud\\Fourier} \\
 \hline
-Iwate & 6.9 & 0.52 & 2.1 & 35 & 0.41 & 0.044 & 0.57 & 5.1 \\ \hline
-Northridge & 6.7 & 0.63 & 2.5 & 44 & 0.49 & 0.047 & 0.58 & 5.0 \\ \hline
-Iquique & 8.2 & 0.68 & 2.7 & 46 & 0.44 & 0.048 & 0.59 & 5.0 \\ \hline
+Iwate & 6.9 & 0.52 & 2.1 & 35 & 0.41 & 0.044 & 0.193 & 2.6 \\ \hline
+Northridge & 6.7 & 0.63 & 2.5 & 44 & 0.49 & 0.047 & 0.196 & 2.5 \\ \hline
+Iquique & 8.2 & 0.68 & 2.7 & 46 & 0.44 & 0.048 & 0.199 & 2.5 \\ \hline
 \end{tabular}
 
 \vspace{2pt}
-{\scriptsize $T$ del pico y amplitud: primer pico de la relación de amplitudes de Fourier superficie/entrada. $\delta$: desplazamiento máximo respecto a la roca. Amplificación: PGA en superficie sobre 0.25 g.}
+{\scriptsize $T$ y amplitud del modo 2: segundo pico de la relación de amplitudes de Fourier superficie/entrada. $\delta$: desplazamiento máximo respecto a la roca. Amplificación: PGA en superficie sobre 0.25 g.}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\linewidth]{../figuras/resultados_deepsoil_4paneles.png}
     \caption{Resultados de DEEPSOIL con la profundidad para los tres registros: (a) desplazamiento relativo a la roca, (b) módulo de rigidez secante, (c) deformación cortante máxima y (d) esfuerzo cortante máximo. La línea punteada es el contacto arena--arcilla.}
     \label{fig:ds4}
 \end{figure}
 
-\textbf{Qué cambia entre registros.} Con la misma aceleración en roca, el depósito amplifica la aceleración entre 2.1 y 2.7 veces; el registro de Iquique (fuente lejana) da el mayor valor en superficie, 0.68 $g$, y el mayor desplazamiento, 46 mm. Northridge da la mayor deformación en la arena (0.49\,\%) e Iwate los menores valores de deformación y desplazamiento (0.41\,\% y 35 mm). La diferencia entre registros es de 10 a 30\,\% en deformación y desplazamiento, mucho menor que la que había antes de escalar, porque ahora todos entran con la misma amplitud.
+Con la misma aceleración en roca, el depósito amplifica entre 2.1 y 2.7 veces. Iquique da la mayor aceleración en superficie (0.68 $g$) y el mayor desplazamiento (46 mm), Northridge la mayor deformación en la arena (0.49\,\%) e Iwate los menores valores (0.41\,\% y 35 mm). Entre registros la diferencia es de 10 a 30\,\%, porque todos entran con la misma amplitud.
 
-\textbf{Qué cambia con la profundidad.} La deformación se concentra en la arena (Figura~\ref{fig:ds4}c): crece desde casi cero en superficie hasta un máximo de 0.41 a 0.49\,\% en la base de la arena (14.5 m), y en la arcilla cae a 0.04--0.05\,\%. El salto de más de diez veces ocurre en el contacto, donde la $V_s$ pasa de 150 a 385 m/s: la arena es la capa blanda que se deforma y la arcilla se mueve casi como un bloque. Por eso el desplazamiento relativo a la roca se acumula en los 15 m superiores (Figura~\ref{fig:ds4}a): 6.5 a 6.9 mm a 15 m y 35 a 46 mm en superficie. El esfuerzo cortante máximo crece con la profundidad (Figura~\ref{fig:ds4}d) hasta cerca de 100 kPa en el contacto y se mantiene casi constante en la arcilla, entre 100 y 112 kPa en los tres registros, que es lo que la columna de suelo transmite desde la roca.
-
-\textbf{Rigidez.} El módulo secante de la arena a 14.5 m baja a 24, 22 y 23 MPa con Iwate, Northridge e Iquique, es decir 52 a 56\,\% del $G_{max}$ de 42.7 MPa. En la arcilla el módulo es de 232 a 236 MPa, entre 82 y 83\,\% de su $G_{max}$ de 282.5 MPa (Figura~\ref{fig:ds4}b); la arcilla pierde poco porque trabaja a deformaciones de 0.05\,\% o menos.
+La deformación se concentra en la arena (Figura~\ref{fig:ds4}c): crece desde casi cero en superficie hasta 0.41 a 0.49\,\% a 14.5 m, y en la arcilla cae a 0.04--0.05\,\%. El salto ocurre en el contacto, donde la $V_s$ pasa de 150 a 385 m/s, así que el desplazamiento relativo se acumula en los 15 m superiores (Figura~\ref{fig:ds4}a): 6.5 a 6.9 mm a 15 m y 35 a 46 mm en superficie. El esfuerzo cortante (Figura~\ref{fig:ds4}d) crece hasta cerca de 100 kPa en el contacto y en la arcilla queda entre 100 y 112 kPa. El módulo secante de la arena a 14.5 m baja a 24, 22 y 23 MPa con Iwate, Northridge e Iquique (52 a 56\,\% de su $G_{max}$ de 42.7 MPa); el de la arcilla queda en 232 a 236 MPa (82 a 83\,\% de 282.5 MPa), porque trabaja a deformaciones de 0.05\,\% o menos (Figura~\ref{fig:ds4}b).
 
 \newcommand{\figDS}[3]{%
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.92\linewidth]{../figuras/ds_perfiles_#1.png}\par\smallskip
     {\footnotesize (a) Perfiles de aceleración, deformación y relación de esfuerzos}\par\medskip
@@ -1061,17 +916,17 @@ Iquique & 8.2 & 0.68 & 2.7 & 46 & 0.44 & 0.048 & 0.59 & 5.0 \\ \hline
 
 \figDS{iwate}{Salidas de DEEPSOIL para Iwate (fuente cercana), con 5\,\% de amortiguamiento en los espectros.}{fig:dsIwate}
 
-\textbf{Iwate.} La aceleración pasa de 0.23 $g$ a 30 m a 0.32 $g$ en el contacto (15 m) y 0.52 $g$ en superficie, con un máximo local de unos 0.5 $g$ a 8 m (a). La deformación llega a 0.41\,\% a 14.5 m y la relación $\tau/\sigma'_v$ baja de 1.10 en la capa 1 a 0.39 en la base. El espectro de la capa 1 (b) tiene su pico mayor, 1.86 $g$, en 0.53 s, contra 0.78 $g$ del movimiento de entrada en 0.32 s, y otros picos de 1.4 $g$ cerca de 0.13 s y de 1.6 $g$ cerca de 0.19 y 0.37 s. La relación de Fourier superficie/entrada (b, abajo) tiene su primer pico, de 5.1, en 1.77 Hz (0.57 s) y los siguientes en 5.2 y 6.9 Hz (0.19 y 0.145 s): son los modos superiores del depósito y explican esos picos del espectro. En (c) el pico crece de capa en capa y todas las curvas coinciden para $T>1$ s. En la capa 1 la deformación es solo de $\pm0.012$\,\% y el lazo esfuerzo--deformación (d) es casi una recta, es decir, ahí el suelo responde de forma casi lineal. En la superficie (e) la aceleración llega a $\pm0.5$ $g$, la velocidad relativa a $\pm0.43$ m/s, el desplazamiento relativo a $\pm35$ mm y la intensidad de Arias a 6.4 m/s.
+Con Iwate la aceleración pasa de 0.23 $g$ a 30 m a 0.32 $g$ en el contacto y 0.52 $g$ en superficie (a). La deformación llega a 0.41\,\% a 14.5 m y $\tau/\sigma'_v$ baja de 1.10 en la capa 1 a 0.39 en la base. El espectro de la capa 1 (b) tiene su máximo, 1.86 $g$, en 0.53 s, contra 0.78 $g$ de la entrada en 0.32 s, y otro pico de 1.6 $g$ cerca de 0.19 s, que es el del modo 2: en la relación de Fourier ese modo está en 5.18 Hz (0.193 s) con una amplificación de 2.6. En (c) el pico crece de capa en capa y las curvas coinciden para $T>1$ s. La capa 1 se deforma solo $\pm0.012$\,\% y su lazo esfuerzo--deformación (d) es casi una recta. En superficie (e) el desplazamiento relativo llega a $\pm35$ mm y la intensidad de Arias a 6.4 m/s.
 
 \figDS{northridge}{Salidas de DEEPSOIL para Northridge (fuente intermedia), con 5\,\% de amortiguamiento en los espectros.}{fig:dsNorthridge}
 
-\textbf{Northridge.} La aceleración pasa de 0.25 $g$ a 30 m a 0.28 $g$ en el contacto y 0.63 $g$ en superficie (a). La deformación máxima es la mayor de las tres, 0.49\,\% a 14.5 m, y $\tau/\sigma'_v$ va de 1.32 en la capa 1 a unos 0.4 en la base. El espectro de superficie (b) tiene su pico, de 2.14 $g$, en 0.39 s, donde también está el pico del movimiento de entrada (1.32 $g$); ahí la respuesta se amplifica 1.6 veces, menos que con Iwate o Iquique, pero el pico de entrada ya era alto. Hay un segundo pico de 1.3 $g$ cerca de 0.16 s. La relación de Fourier es casi igual a la de Iwate (primer pico de 5.0 en 1.72 Hz, 0.58 s), y la diferencia entre espectros viene del contenido de frecuencias del registro. La capa 1 llega a $\pm0.015$\,\% de deformación, otra vez casi lineal (d). El historial (e) muestra un solo pulso fuerte hacia los 9 s: aceleración de $\pm0.6$ $g$, velocidad de $\pm0.55$ m/s, desplazamiento de 45 mm y Arias de 3.5 m/s, la más baja de las tres por la corta duración.
+Con Northridge la aceleración pasa de 0.25 $g$ a 30 m a 0.28 $g$ en el contacto y 0.63 $g$ en superficie (a), y la deformación máxima es la mayor de las tres, 0.49\,\% a 14.5 m. El espectro (b) tiene su máximo, 2.14 $g$, en 0.39 s, donde ya estaba el pico de la entrada (1.32 $g$), por eso ahí amplifica solo 1.6 veces. El modo 2 queda en 0.196 s con amplificación de 2.5, y en el espectro hay un segundo pico de 1.3 $g$ cerca de 0.16 s. La capa 1 llega a $\pm0.015$\,\%, también casi lineal (d). El historial (e) tiene un solo pulso fuerte hacia los 9 s, con 45 mm de desplazamiento y una intensidad de Arias de 3.5 m/s, la más baja por la corta duración.
 
 \figDS{iquique}{Salidas de DEEPSOIL para Iquique (fuente lejana), con 5\,\% de amortiguamiento en los espectros.}{fig:dsIquique}
 
-\textbf{Iquique.} La aceleración baja de 0.25 $g$ en la roca a 0.24 $g$ en el contacto, pero sube a 0.68 $g$ en superficie, la mayor amplificación (2.7 veces) (a). La deformación es de 0.44\,\% en la base de la arena y la capa 1 llega a $\pm0.016$\,\%, con $\tau/\sigma'_v$ de 1.44 en esa capa. El espectro (b) tiene un pico de 2.68 $g$ en 0.57 s, el mayor de los tres y justo en el periodo del depósito, porque el movimiento de entrada (pico de 0.86 $g$ en 0.44 s) tiene contenido cerca de esa frecuencia: la amplificación entre picos es de 3.1 veces. Además hay picos de 1.2 y 1.4 $g$ entre 0.16 y 0.26 s. En (c) todas las curvas coinciden para $T>1$ s. Por su duración (564 s) la intensidad de Arias en superficie es de 12.9 m/s, el doble que con Iwate y más de tres veces la de Northridge, y la fase fuerte dura casi 100 s (e), así que acumula muchos ciclos. Esto lo hace el más severo para el punto 7.
+Con Iquique la aceleración baja de 0.25 $g$ en la roca a 0.24 $g$ en el contacto y sube a 0.68 $g$ en superficie, la mayor amplificación (2.7 veces) (a). La deformación es de 0.44\,\% en la base de la arena. El espectro (b) tiene el pico más alto de los tres, 2.68 $g$ en 0.57 s, porque la entrada (0.86 $g$ en 0.44 s) trae más energía en periodos largos; alrededor del modo 2 (0.199 s, amplificación de 2.5) hay picos de 1.2 a 1.4 $g$ entre 0.16 y 0.26 s. Por su duración (564 s) la intensidad de Arias en superficie es de 12.9 m/s, el doble que con Iwate, y la fase fuerte dura casi 100 s (e). Es el registro más severo para el punto 7.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \begin{minipage}[t]{0.49\linewidth}
         \centering
@@ -1090,7 +945,7 @@ Iquique & 8.2 & 0.68 & 2.7 & 46 & 0.44 & 0.048 & 0.59 & 5.0 \\ \hline
     \end{minipage}\hfill
     \begin{minipage}[b]{0.49\linewidth}
         \small\raggedright
-        \textbf{Convergencia.} La primera iteración arranca con el módulo máximo y por eso subestima la deformación de la arena a 14.5 m: cerca de 6\,\% con Iquique, 23\,\% con Northridge y 35\,\% con Iwate (valores leídos del gráfico). Desde la tercera iteración las curvas coinciden, así que las 15 iteraciones sobran y los valores de la Tabla~\ref{tab:dsResumen} son estables. En la arcilla la deformación es pequeña en todas las iteraciones (menos de 0.08\,\%).\vspace{0.9cm}
+        La primera iteración arranca con el módulo máximo y por eso subestima la deformación de la arena a 14.5 m: cerca de 6\,\% con Iquique, 23\,\% con Northridge y 35\,\% con Iwate (valores leídos del gráfico). Desde la tercera iteración las curvas coinciden, así que los valores de la Tabla~\ref{tab:dsResumen} son estables. En la arcilla la deformación es menor de 0.08\,\% en todas las iteraciones.\vspace{0.9cm}
     \end{minipage}
     \caption{Deformación cortante máxima (\%) con la profundidad (m) en las iteraciones 1 a 15; la primera es la que más se separa de las demás.}
     \label{fig:dsConvergencia}
@@ -1098,52 +953,59 @@ Iquique & 8.2 & 0.68 & 2.7 & 46 & 0.44 & 0.048 & 0.59 & 5.0 \\ \hline
 
 \subsection{Comparación con Zeevaert}
 
-Para comparar se usan el desplazamiento relativo a la roca y el módulo de rigidez. En DEEPSOIL el desplazamiento se obtiene sumando, desde los 30 m hacia arriba, la deformación de cada capa por su espesor, y se toma el máximo en el tiempo. El módulo es el secante de cada capa, $G=\tau_{max}/\gamma_{max}$. De Zeevaert se incluye además el modo 1, calculado con el procedimiento del punto 3 y $n=1$: el periodo de 0.175 s del punto 3 corresponde al segundo modo del depósito, y el movimiento del suelo lo gobierna el primero.
+Se comparan el desplazamiento relativo a la roca y el módulo secante de cada capa, $G=\tau_{max}/\gamma_{max}$. En DEEPSOIL el desplazamiento se obtiene sumando desde los 30 m la deformación de cada capa por su espesor, y se toma el máximo en el tiempo. DEEPSOIL no calcula un modo a la vez: su respuesta incluye todos, y cada uno aparece como un pico en la relación de Fourier superficie/entrada. El periodo del modo 2 es el del segundo pico, calculado con la función de transferencia del perfil \parencite{kramer1996} y las propiedades finales de cada corrida (el $G$ secante y el amortiguamiento a $0.65\,\gamma_{max}$).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
-\customtablecaption{Tabla 22}{Zeevaert y DEEPSOIL en el mismo perfil.}
+\customtablecaption{Tabla 21}{Zeevaert ($n=2$) y DEEPSOIL en el mismo perfil.}
 \label{tab:dsZeevaert}
 \footnotesize
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|l|c|c|c|c|c|}
+\begin{tabular}{|l|c|c|c|c|}
 \hline
- & \thead{Zeevaert\\modo 1} & \thead{Zeevaert\\modo 2} & \thead{DEEPSOIL\\Iwate} & \thead{DEEPSOIL\\Northridge} & \thead{DEEPSOIL\\Iquique} \\
+ & \thead{Zeevaert\\$n=2$} & \thead{DEEPSOIL\\Iwate} & \thead{DEEPSOIL\\Northridge} & \thead{DEEPSOIL\\Iquique} \\
 \hline
-Periodo (s) & 0.465 & 0.175 & 0.57 & 0.58 & 0.59 \\ \hline
-Aceleración en superficie (g) & 0.325 & 0.325 & 0.52 & 0.63 & 0.68 \\ \hline
-$\delta$ en superficie respecto a la roca (mm) & 17.5 & 2.5 & 35 & 44 & 46 \\ \hline
-$|\tau|$ en la base (kPa) & 75.8 & 60.3 & 106 & 112 & 112 \\ \hline
-$\gamma_{max}$ en la arena (\%) & 0.152 & 0.059 & 0.41 & 0.49 & 0.44 \\ \hline
-$G$ en la arena a 14.5 m (MPa) & 42.7 & 42.7 & 24 & 22 & 23 \\ \hline
-$G$ en la arcilla a 16.25 m (MPa) & 282.5 & 282.5 & 236 & 232 & 235 \\ \hline
+Periodo del modo 2 (s) & 0.175 & 0.193 & 0.196 & 0.199 \\ \hline
+Aceleración en superficie (g) & 0.325 & 0.52 & 0.63 & 0.68 \\ \hline
+$\delta$ en superficie respecto a la roca (mm) & 2.5 & 35 & 44 & 46 \\ \hline
+$|\tau|$ en la base (kPa) & 60.3 & 106 & 112 & 112 \\ \hline
+$\gamma_{max}$ en la arena (\%) & 0.059 & 0.41 & 0.49 & 0.44 \\ \hline
+$G$ en la arena a 14.5 m (MPa) & 42.7 & 24 & 22 & 23 \\ \hline
+$G$ en la arcilla a 16.25 m (MPa) & 282.5 & 236 & 232 & 235 \\ \hline
 \end{tabular}
 
 \vspace{2pt}
 {\scriptsize Zeevaert usa $G_{max}$ constante y una aceleración en superficie de $A_aF_ag=0.325g$.}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[height=9cm]{../figuras/deepsoil_vs_zeevaert.png}
-    \caption{Desplazamiento relativo a la roca y módulo de rigidez con la profundidad: DEEPSOIL y Zeevaert (valor absoluto del desplazamiento).}
+    \includegraphics[height=8.5cm]{../figuras/deepsoil_vs_zeevaert.png}
+    \caption{Desplazamiento relativo a la roca y módulo de rigidez con la profundidad: DEEPSOIL y Zeevaert con $n=2$ (valor absoluto del desplazamiento).}
     \label{fig:dsZeevaert}
 \end{figure}
 
-La principal limitación del método de Zeevaert es que no considera la degradación de la rigidez: trabaja con $G_{max}$ constante y por eso subestima las deformaciones. Es lo que se ve aquí (Tabla~\ref{tab:dsZeevaert}). En la arena la deformación máxima es de 0.15\,\% con el modo 1 de Zeevaert y de 0.41 a 0.49\,\% con DEEPSOIL, de 2.7 a 3.2 veces más. El desplazamiento en superficie también es mayor: 35 a 46 mm contra 17.5 mm del modo 1, de 2.0 a 2.6 veces, y el esfuerzo cortante en la base es 1.4 a 1.5 veces mayor (106 a 112 contra 76 kPa). La forma del desplazamiento sí es parecida (Figura~\ref{fig:dsZeevaert}a): la arena se mueve mucho más que la arcilla y la mayor parte del desplazamiento se acumula en los 15 m superiores. El modo 2 da valores mucho menores porque es un modo superior y aporta poco a la respuesta.
+El periodo coincide: Zeevaert da 0.175 s y DEEPSOIL de 0.193 a 0.199 s, entre 10 y 14\,\% más largo porque el suelo pierde rigidez. Lo demás no se parece tanto (Tabla~\ref{tab:dsZeevaert}): con Zeevaert el desplazamiento en superficie es de 2.5 mm contra 35 a 46 mm, la deformación en la arena de 0.059\,\% contra 0.41 a 0.49\,\% y el esfuerzo en la base de 60 contra 106 a 112 kPa. Zeevaert usa $G_{max}$ constante y además da solo el modo 2, mientras que la respuesta de DEEPSOIL suma todos los modos. Por eso la forma tampoco es igual (Figura~\ref{fig:dsZeevaert}a): el modo 2 cambia de signo a 6.6 m y DEEPSOIL crece sin cambiar de signo hacia la superficie, aunque en los dos casos casi todo el desplazamiento se acumula en la arena. En la rigidez (Figura~\ref{fig:dsZeevaert}b), con DEEPSOIL la arena a 14.5 m baja a 52--56\,\% de $G_{max}$ y la arcilla pierde 17 a 18\,\%; Zeevaert los mantiene constantes.
 
-La diferencia más clara está en la rigidez (Figura~\ref{fig:dsZeevaert}b). En DEEPSOIL el módulo de la arena a 14.5 m baja a 52--56\,\% de $G_{max}$ y la arcilla pierde entre 17 y 18\,\%, mientras que Zeevaert mantiene los dos constantes. Con la rigidez degradada el primer pico de amplificación queda en 0.57 a 0.59 s, algo mayor que el periodo elástico del perfil ($4H/V_{s30}=0.56$ s).
+Para cerrar la comparación se corrió Zeevaert también con un solo modo de vibración, el fundamental ($n=1$). Con $G_{max}$ da 0.465 s, y si el módulo se reduce con las curvas del punto 2 a partir de las deformaciones del mismo método, da 0.533 s. El pico mayor del espectro de DEEPSOIL está en 0.53 s con Iwate y 0.57 s con Iquique, y el primer pico de la relación de Fourier en 0.566 a 0.586 s; Northridge tiene su máximo en 0.39 s porque ahí ya estaba el pico de la entrada. Es decir, el modo fundamental de Zeevaert cae donde DEEPSOIL tiene su mayor respuesta. Con ese mismo módulo reducido el modo 2 da 0.192 s, frente a 0.193 a 0.199 s de DEEPSOIL. Los dos métodos no dan los mismos desplazamientos ni deformaciones, pero los periodos tienen una relación bastante cercana y el análisis modal ubica bien los periodos en los que el depósito amplifica.
 
-Dos límites de este análisis: el lineal equivalente es confiable hasta deformaciones del orden de 0.5 a 1\,\% y aquí la arena llega a 0.49\,\% como máximo, así que está dentro de su rango; pero no incluye el aumento de presión de poros, que en una arena saturada y licuable (punto 7) reduciría las aceleraciones en superficie. Por eso las aceleraciones de 0.52 a 0.68 $g$ deben verse como cotas altas.
+El lineal equivalente es confiable hasta deformaciones de 0.5 a 1\,\% y aquí la arena llega a 0.49\,\%, así que está dentro de su rango. Pero no incluye el aumento de presión de poros, que en una arena saturada y licuable (punto 7) reduciría las aceleraciones en superficie; por eso los valores de 0.52 a 0.68 $g$ son cotas altas.
 
 \section{Punto 6: espectro de aceleración en superficie}
 
-Para el suelo de Neiva (perfil tipo D, $\bar V_s=216$ m/s) la NSR-10 da los coeficientes de la Tabla~\ref{tab:nsrCoef}, con $F_a$ y $F_v$ interpolados en las tablas A.2.4-3 y A.2.4-4 \parencite{nsr10}:
+Para el suelo de Neiva (perfil tipo D, $\bar V_s=216$ m/s) la NSR-10 da los coeficientes de la Tabla~\ref{tab:nsrCoef}, con $F_a$ y $F_v$ interpolados en las tablas A.2.4-3 y A.2.4-4 \parencite{nsr10}. El espectro elástico de diseño es:
 \[
-T_0=0.1\frac{A_vF_v}{A_aF_a},\qquad T_C=0.48\frac{A_vF_v}{A_aF_a},\qquad T_L=2.4F_v .
+S_a=\begin{cases}
+2.5A_aF_aI\,(0.4+0.6\,T/T_0) & T<T_0\\
+2.5A_aF_aI & T_0\le T\le T_C\\
+1.2A_vF_vI/T & T_C<T\le T_L\\
+1.2A_vF_vT_LI/T^2 & T>T_L
+\end{cases}
+\qquad
+T_0=0.1\frac{A_vF_v}{A_aF_a},\quad T_C=0.48\frac{A_vF_v}{A_aF_a},\quad T_L=2.4F_v
 \]
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 23}{Coeficientes sísmicos de la NSR-10 para Neiva, perfil tipo D.}
 \label{tab:nsrCoef}
@@ -1157,25 +1019,16 @@ T_0=0.1\frac{A_vF_v}{A_aF_a},\qquad T_C=0.48\frac{A_vF_v}{A_aF_a},\qquad T_L=2.4
 \end{tabular}
 \end{table}
 
-El espectro elástico de diseño tiene cuatro tramos:
-\[
-S_a=\begin{cases}
-2.5A_aF_aI\,(0.4+0.6\,T/T_0) & T<T_0\\
-2.5A_aF_aI & T_0\le T\le T_C\\
-1.2A_vF_vI/T & T_C<T\le T_L\\
-1.2A_vF_vT_LI/T^2 & T>T_L
-\end{cases}
-\]
 La meseta vale $0.81\,g$ y la aceleración en $T=0$ es $A_aF_a=0.325\,g$. La Figura~\ref{fig:dsEspectros} compara ese espectro con el de superficie de cada registro (5\,\% de amortiguamiento) y la Tabla~\ref{tab:dsEspectros} da valores por periodo.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[height=9cm]{../figuras/espectros_deepsoil_vs_nsr10.png}
-    \caption{Espectros de aceleración en superficie de DEEPSOIL frente al espectro de la NSR-10 para perfil D y al espectro en roca de la Entrega 2.}
+    \caption{Espectros de aceleración en superficie de DEEPSOIL frente al espectro de la NSR-10 para perfil D y al de la NSR-10 en roca.}
     \label{fig:dsEspectros}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 24}{Aceleración espectral en superficie ($S_a$, en g): NSR-10 y DEEPSOIL.}
 \label{tab:dsEspectros}
@@ -1198,11 +1051,9 @@ Máximo & 0.81 (0.15--0.70 s) & 1.86 (0.53 s) & 2.14 (0.39 s) & 2.68 (0.57 s) \\
 \end{tabular}
 \end{table}
 
-En superficie la aceleración pasa de $0.325\,g$ en la norma a 0.52, 0.63 y 0.68 $g$ con los registros, de 1.6 a 2.1 veces más. Para periodos entre 0.1 y 0.7 s, el espectro de la norma queda por debajo de los tres registros en todos los periodos de la tabla, y el máximo de DEEPSOIL es 2.3, 2.6 y 3.3 veces la meseta de la norma con Iwate, Northridge e Iquique. El pico queda entre 0.4 y 0.6 s, cerca del periodo del depósito ($4H/V_{s30}=0.56$ s) y del primer pico de la relación de Fourier (0.57 a 0.59 s), que es de 5.0 a 5.1 en los tres casos. En cambio, a partir de 1 s el espectro de la norma es mayor: en $T=1$ s da $0.57\,g$ contra 0.32 a 0.52 $g$, y en $T=1.5$ s da $0.38\,g$ contra 0.12 a 0.25 $g$.
+En superficie la aceleración pasa de $0.325\,g$ en la norma a 0.52, 0.63 y 0.68 $g$ con los registros. Entre 0.1 y 0.7 s el espectro de la norma queda por debajo de los tres registros, y el máximo de DEEPSOIL es 2.3, 2.6 y 3.3 veces la meseta, en 0.53, 0.39 y 0.57 s. En $T=0.2$ s, cerca del modo 2, los registros dan de 0.90 a 1.58 $g$ contra 0.81 $g$ de la norma. Desde 1 s la norma es mayor: en $T=1$ s da $0.57\,g$ contra 0.32 a 0.52 $g$, y en $T=1.5$ s da $0.38\,g$ contra 0.12 a 0.25 $g$. Frente al movimiento de entrada (máximos de 0.78, 1.32 y 0.86 $g$, Figura~\ref{fig:escalados}), el máximo en superficie es 2.4, 1.6 y 3.1 veces mayor, más que el $F_a=1.3$ de la norma.
 
-El efecto de amplificación del sitio se ve al comparar con la roca: el espectro de entrada tiene su máximo en 0.78, 1.32 y 0.86 $g$ (Figura~\ref{fig:escalados}) y en superficie el máximo es 2.4, 1.6 y 3.1 veces mayor, frente a 1.3 de $F_a$ en la meseta de la norma. Hay un estrato dominante de arena blanda sobre otro mucho más rígido, que favorece la amplificación en un periodo estrecho cerca de 0.56 s.
-
-Una precaución: el espectro de la norma es una envolvente suave y el de cada registro es irregular, y la comparación mezcla la amplificación del sitio con la forma de cada registro (por ejemplo, el pico de 1.3 $g$ de Northridge en roca). Aun así, la diferencia entre 0.4 y 0.6 s es mayor que esa irregularidad. Con un solo perfil y tres registros, la conclusión es que el espectro NSR-10 para perfil D subestima la respuesta cerca del periodo del depósito y la sobrestima para periodos mayores a 1 s.
+El espectro de la norma es una envolvente suave y el de cada registro es irregular, así que la comparación mezcla el efecto del sitio con la forma de cada registro (por ejemplo, el pico de 1.3 $g$ de Northridge en roca). Aun así, con un perfil y tres registros, el espectro NSR-10 para perfil D subestima la respuesta entre 0.1 y 0.7 s y la sobrestima desde 1 s.
 
 \section{Punto 7: potencial de licuación}
 
@@ -1210,24 +1061,16 @@ Una precaución: el espectro de la norma es una envolvente suave y el de cada re
 
 Se evalúa todo el perfil (0 a 30 m, nivel freático en superficie) con la hipótesis de Seed \parencite{seed1971,youd2001}: en cada profundidad se compara la relación cíclica actuante (RCA) con la resistente (RCR),
 \[
-\mathrm{FS}=\frac{\mathrm{RCR}}{\mathrm{RCA}}.
-\]
-La RCA se calcula con el esfuerzo cortante máximo $\tau_{max}$ que entrega DEEPSOIL en cada capa (Figura~\ref{fig:ds4}d) o el método de Zeevaert (punto 3), con $\sigma'_v$ calculado con $\gamma_w=9.81$ kN/m$^3$:
-\[
+\mathrm{FS}=\frac{\mathrm{RCR}}{\mathrm{RCA}},\qquad
 \mathrm{RCA}=\frac{0.65\,\tau_{max}}{\sigma'_v\,\mathrm{MSF}},\qquad
-\mathrm{MSF}=6.9\,e^{-M_w/4}-0.058 .
+\mathrm{MSF}=6.9\,e^{-M_w/4}-0.058,\qquad
+\mathrm{RCR}=\frac{c'+\sigma'_v\tan\phi'}{\sigma'_v}
 \]
-El factor 0.65 pasa del esfuerzo máximo al esfuerzo cíclico equivalente y, como $\tau_{max}$ ya viene de la columna completa, no hace falta el factor de reducción $r_d$. El MSF lleva cada sismo a $M_w=7.5$: vale 1.17 para Iwate ($M_w=6.9$), 1.24 para Northridge ($M_w=6.69$) y 0.83 para Iquique ($M_w=8.2$). Zeevaert parte del espectro de diseño y no tiene magnitud propia; se toma $M_w=7.5$ y MSF $=1$.
-
-La RCR sale de los parámetros de resistencia del triaxial CU (Tabla~\ref{tab:cu}):
-\[
-\mathrm{RCR}=\frac{\tau_f}{\sigma'_v}=\frac{c'+\sigma'_v\tan\phi'}{\sigma'_v}.
-\]
-En la arena ($c'=0$, $\phi'=18^\circ$) la RCR es constante e igual a $\tan 18^\circ=0.325$. En la arcilla ($c'=69$ kPa, $\phi'=1^\circ$) baja de 0.54 en el contacto a 0.28 a 30 m, porque la cohesión pesa menos a medida que crece $\sigma'_v$. Se considera que el suelo licúa si FS $<1$, que está en zona marginal si FS está entre 1 y 1.2, y que no licúa si FS $>1.2$.
+$\tau_{max}$ es el de cada capa en DEEPSOIL (Figura~\ref{fig:ds4}d) o en Zeevaert (punto 3), y $\sigma'_v$ se calcula con $\gamma_w=9.81$ kN/m$^3$. El 0.65 pasa del esfuerzo máximo al cíclico equivalente y, como $\tau_{max}$ ya viene de la columna completa, no hace falta el factor $r_d$. El MSF lleva cada sismo a $M_w=7.5$: vale 1.17 para Iwate, 1.24 para Northridge y 0.83 para Iquique; Zeevaert parte del espectro de diseño y no tiene magnitud propia, así que se toma MSF $=1$. $c'$ y $\phi'$ son los del triaxial CU (Tabla~\ref{tab:cu}): en la arena ($c'=0$, $\phi'=18^\circ$) la RCR es $\tan 18^\circ=0.325$ y en la arcilla ($c'=69$ kPa, $\phi'=1^\circ$) baja de 0.54 en el contacto a 0.28 a 30 m. El suelo licúa si FS $<1$, está en zona marginal si $1\le$ FS $\le1.2$ y no licúa si FS $>1.2$.
 
 \subsection{Resultados}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \begin{minipage}[t]{0.49\linewidth}
         \centering
@@ -1239,11 +1082,11 @@ En la arena ($c'=0$, $\phi'=18^\circ$) la RCR es constante e igual a $\tan 18^\c
         \includegraphics[width=\linewidth]{../figuras/fs_perfil.png}\par\smallskip
         {\footnotesize (b) Factor de seguridad}
     \end{minipage}
-    \caption{Relaciones cíclicas y factor de seguridad con la profundidad, con los esfuerzos de DEEPSOIL (tres registros) y de Zeevaert (modos 1 y 2). En (b), la línea roja es FS $=1$, la dorada FS $=1.2$ y la franja amarilla la zona marginal.}
+    \caption{Relaciones cíclicas y factor de seguridad con la profundidad, con los esfuerzos de DEEPSOIL (tres registros) y de Zeevaert ($n=2$). En (b), la línea roja es FS $=1$, la dorada FS $=1.2$ y la franja amarilla la zona marginal.}
     \label{fig:dsLicuacion}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \customtablecaption{Tabla 25}{Factor de seguridad contra licuación en el perfil.}
 \label{tab:licuacion}
@@ -1258,28 +1101,26 @@ En la arena ($c'=0$, $\phi'=18^\circ$) la RCR es constante e igual a $\tan 18^\c
 DEEPSOIL, Iwate & 0.53 (0.5 m) & toda la arena & -- & 1.27 a 1.29 \\ \hline
 DEEPSOIL, Northridge & 0.47 (0.5 m) & toda la arena & -- & 1.25 a 1.29 \\ \hline
 DEEPSOIL, Iquique & 0.29 (0.5 m) & toda la arena & -- & 0.85 a 0.90 \\ \hline
-Zeevaert, modo 1 & 0.73 (1 m) & 1 a 14 m & 15 m & 1.49 a 1.65 \\ \hline
-Zeevaert, modo 2 & 0.74 (1 m) & 1 a 5 m & 6 m & 1.88 a 6.89 \\ \hline
+Zeevaert, $n=2$ & 0.74 (1 m) & 1 a 5 m & 6 m & 1.88 a 6.89 \\ \hline
 \end{tabular}
 \end{table}
 
-\textbf{Arena.} La arena es licuable con los cinco análisis (Figura~\ref{fig:dsLicuacion} y Tabla~\ref{tab:licuacion}). Con los tres registros de DEEPSOIL el FS es menor que 1 en toda la capa, es decir, en sus 15 m: va de 0.53 a 0.78 con Iwate, de 0.47 a 0.74 con Northridge y de 0.29 a 0.52 con Iquique. Con Zeevaert, en el modo 1 el FS es menor que 1 de 1 a 14 m y en el modo 2 solo hasta 5 m, porque su esfuerzo cortante se anula hacia los 13 m (nodo de la forma modal); además Zeevaert no considera la degradación del suelo. El FS es menor cerca de la superficie porque la RCR es constante mientras que la RCA crece hacia arriba, donde $\sigma'_v$ es pequeño. En las capas más superficiales (0.5 m) $\sigma'_v$ es de solo 4.4 kPa y la RCA llega a 0.61, 0.69 y 1.13, así que esos valores son muy sensibles al cálculo.
+La arena es licuable con los cuatro análisis (Figura~\ref{fig:dsLicuacion} y Tabla~\ref{tab:licuacion}). Con DEEPSOIL el FS es menor que 1 en los 15 m de arena: va de 0.53 a 0.78 con Iwate, de 0.47 a 0.74 con Northridge y de 0.29 a 0.52 con Iquique. Con Zeevaert lo es solo hasta 5 m, porque en el modo 2 el esfuerzo cortante se anula hacia los 13 m y el método no considera la degradación del suelo. El FS baja cerca de la superficie porque la RCR es constante y la RCA crece donde $\sigma'_v$ es pequeño: a 0.5 m $\sigma'_v$ es de 4.4 kPa y la RCA llega a 0.61, 0.69 y 1.13, valores muy sensibles al cálculo.
 
-\textbf{Efecto de la fuente.} Con la misma aceleración en roca, el registro de Iquique (fuente lejana) da el FS más bajo en toda la arena. Tiene la RCA mayor y el MSF menor (0.83, porque $M_w=8.2$ lleva más ciclos), y su duración de 564 s con una intensidad de Arias de 12.9 m/s en superficie lo hace más dañino que los registros más cortos. Northridge e Iwate dan FS parecidos entre sí (el MSF de 1.24 y 1.17 aumenta algo su FS). El orden, de menor a mayor FS, es Iquique, Northridge, Iwate y Zeevaert, y todos los casos de DEEPSOIL dan un FS menor que el de Zeevaert: el método modal, sin degradación, subestima el esfuerzo cíclico y por eso sobrestima la seguridad.
+Iquique da el FS más bajo en toda la arena: tiene la mayor RCA, el menor MSF (0.83, porque $M_w=8.2$ lleva más ciclos) y una duración de 564 s con 12.9 m/s de intensidad de Arias en superficie. De menor a mayor FS el orden es Iquique, Northridge, Iwate y Zeevaert; el método modal, sin degradación, subestima el esfuerzo cíclico y por eso sobrestima la seguridad.
 
-\textbf{Arcilla.} Con DEEPSOIL el FS es mayor en la arcilla que en la arena con los tres registros. En la arcilla la RCA es menor que la RCR con Iwate, Northridge y Zeevaert (FS de 1.25 a 6.9; los valores de 1.27 a 1.29 de DEEPSOIL están solo 6 a 8\,\% por encima del límite de 1.2), pero con Iquique el FS es de 0.85 a 0.90 en las seis capas. Como la arcilla es cohesiva, esto no es licuación en sentido estricto: indica que la demanda cíclica de ese registro, de larga duración y magnitud 8.2, supera la resistencia no drenada del triaxial estático y habría pérdida de resistencia y deformaciones. Con los criterios de \textcite{bray2006} solo las muestras de 16 m (IP $=11$, $w/LL=0.86$) y de 22 m (IP $=16$, $w/LL=1.02$) son susceptibles o moderadamente susceptibles a perder resistencia en carga cíclica; las de 26 y 30 m no lo son (Tabla~\ref{tab:clasificacion}).
+En la arcilla el FS es de 1.25 a 6.9 con Iwate, Northridge y Zeevaert (los valores de DEEPSOIL, 1.25 a 1.29, están apenas por encima de 1.2), pero con Iquique baja a 0.85--0.90 en las seis capas. Al ser cohesiva no es licuación en sentido estricto: la demanda cíclica de ese registro supera la resistencia del triaxial estático y habría pérdida de resistencia y deformaciones. Con los criterios de \textcite{bray2006} solo las muestras de 16 m (IP $=11$, $w/LL=0.86$) y de 22 m (IP $=16$, $w/LL=1.02$) son susceptibles o moderadamente susceptibles; las de 26 y 30 m no lo son (Tabla~\ref{tab:clasificacion}).
 
-Dos limitaciones del cálculo. DEEPSOIL se corrió sin presión de poros, de modo que el $\tau_{max}$ no refleja la pérdida de rigidez de una arena que sí se está licuando y probablemente sobrestima la RCA en superficie. Además la RCR sale de una resistencia estática; los ensayos cíclicos disponibles (muestra de 5 m) dan la curva de degradación, no el número de ciclos hasta licuar.
+El cálculo tiene dos limitaciones. DEEPSOIL se corrió sin presión de poros, así que el $\tau_{max}$ no refleja la pérdida de rigidez de una arena que se está licuando y probablemente sobrestima la RCA en superficie. Además la RCR sale de una resistencia estática, porque el ensayo cíclico disponible (muestra de 5 m) da la curva de degradación y no el número de ciclos hasta licuar.
 
 \section{Conclusiones}
 
 \begin{itemize}\setlength{\itemsep}{2pt}
-    \item Con el mismo PGA en roca de 0.25 $g$, el depósito amplifica la aceleración entre 2.1 y 2.7 veces (0.52 a 0.68 $g$ en superficie), más que el factor $F_a=1.3$ de la NSR-10 para perfil D. El pico de la respuesta está entre 0.39 y 0.57 s según el registro, cerca del periodo del depósito ($4H/V_{s30}=0.56$ s), y el primer pico de amplificación de Fourier (5.0 a 5.1) queda en 0.57 a 0.59 s.
-    \item El espectro de la NSR-10 para perfil D (meseta de 0.81 $g$) queda por debajo de la respuesta de los tres registros entre 0.1 y 0.7 s, con diferencias de 2.3 a 3.3 veces en el máximo, y por encima desde 1 s. Cerca del periodo del depósito la norma subestima la demanda. Es el efecto de la amplificación de las ondas en el suelo: una arena blanda sobre una arcilla mucho más rígida concentra la amplificación en un periodo estrecho.
-    \item La metodología de Zeevaert tiene una limitación grande: no considera la degradación del material. Con $G_{max}$ constante da deformaciones de 0.15\,\% en la arena, contra 0.41 a 0.49\,\% con DEEPSOIL; desplazamientos de 17.5 mm contra 35 a 46 mm, y un esfuerzo en la base de 76 contra 106 a 112 kPa. En DEEPSOIL el módulo de la arena baja a 52--56\,\% de $G_{max}$, algo que el método modal no representa. Los resultados de Zeevaert subestiman la respuesta real del sitio.
+    \item Con 0.25 $g$ en roca, el depósito amplifica la aceleración entre 2.1 y 2.7 veces (0.52 a 0.68 $g$ en superficie), más que el factor $F_a=1.3$ de la NSR-10 para perfil D. El máximo del espectro en superficie está entre 0.39 y 0.57 s según el registro.
+    \item El espectro de la NSR-10 para perfil D (meseta de 0.81 $g$) queda por debajo de los tres registros entre 0.1 y 0.7 s, con máximos de 2.3 a 3.3 veces la meseta, y por encima desde 1 s. Una arena blanda sobre una arcilla mucho más rígida concentra la amplificación en ese rango de periodos.
+    \item Con $n=2$, Zeevaert da un periodo de 0.175 s, cerca del modo 2 de DEEPSOIL (0.193 a 0.199 s), y con un solo modo ($n=1$) y el módulo degradado da 0.533 s, donde está el pico mayor del espectro de DEEPSOIL (0.53 a 0.57 s). Pero con $G_{max}$ constante da 0.059\,\% de deformación en la arena contra 0.41 a 0.49\,\%, 2.5 mm de desplazamiento contra 35 a 46 mm y 60 kPa en la base contra 106 a 112 kPa. En DEEPSOIL la arena baja a 52--56\,\% de $G_{max}$, algo que el método modal no representa, así que Zeevaert subestima la respuesta del sitio.
     \item La curva de la arcilla se completó con el modelo de Zhang porque la columna resonante solo llega a 0.05\,\% de deformación. En el análisis la arcilla trabaja a 0.04--0.05\,\%, dentro de lo ensayado, pero la curva de la arena entre 0.1 y 5\,\% de deformación, donde trabaja a 0.4--0.5\,\%, se apoya en pocos puntos del triaxial cíclico a 5 m. El comportamiento real puede diferir por la humedad, la historia de carga y la variabilidad de la muestra.
-    \item Los registros no son necesariamente representativos de Neiva, incluso escalados a 0.25 $g$: se eligieron por tipo de fuente (cercana, intermedia y lejana), y su contenido de frecuencias y su duración no son los de los sismos de la región. El escalamiento iguala la amplitud en roca, pero no el contenido espectral.
-    \item La arena tiene un alto potencial de licuación. Con nivel freático en superficie el FS es menor que 1 en toda su profundidad (15 m) con los tres registros (FS mínimo entre 0.29 y 0.53) y hasta 14 m con Zeevaert modo 1. Para cimentar en este sitio hay que mejorar la arena (densificación o drenes) o llevar la cimentación hasta la arcilla, por debajo de 15 m.
+    \item La arena tiene un alto potencial de licuación. Con nivel freático en superficie el FS es menor que 1 en toda su profundidad (15 m) con los tres registros (FS mínimo entre 0.29 y 0.53) y hasta 5 m con Zeevaert. Para cimentar en este sitio hay que mejorar la arena (densificación o drenes) o llevar la cimentación hasta la arcilla, por debajo de 15 m.
     \item Los sismos de fuente lejana (Iquique) son los de mayor riesgo: dan la mayor RCA, la mayor intensidad de Arias (12.9 m/s) y los FS más bajos en toda la arena. La arcilla no licúa con Iwate y Northridge (FS de 1.25 a 1.29, cerca del límite de 1.2) pero con Iquique su FS es de 0.85 a 0.90, y ahí no se puede descartar pérdida de resistencia.
     \item DEEPSOIL requiere que cada capa sea lo bastante delgada para que su frecuencia propia esté entre 20 y 60 Hz. Con capas de 1 m en la arena y de 2.5 m en la arcilla las frecuencias son de 37.5 y 38.5 Hz, y no hubo que subdividir más. El modelo lineal equivalente se usó hasta 0.49\,\% de deformación, por debajo del límite de 0.5 a 1\,\% de validez, y no incluye presión de poros, así que las aceleraciones en superficie son cotas altas.
     \end{itemize}

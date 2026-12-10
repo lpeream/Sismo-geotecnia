@@ -96,9 +96,9 @@ def main():
     fig.subplots_adjust(left=0.1, right=0.98, top=0.86, bottom=0.16, wspace=0.12)
     leyenda(fig, 3); fig.savefig(FIG / "perfiles_deepsoil.png"); plt.close(fig)
 
-    # 2. DEEPSOIL contra Zeevaert (modos 1 y 2, Aa = 0.25, Fa = 1.3)
+    # 2. DEEPSOIL contra Zeevaert (n = 2, Aa = 0.25, Fa = 1.3)
     zz = {}
-    for n in (1, 2):
+    for n in (2,):
         _, T = zv.resolver(n, 0.25, 1.3)
         dl, _ = zv.perfil(T, 0.25, 1.3)
         zz[n] = (T, np.abs(dl) * 1000)
@@ -107,14 +107,12 @@ def main():
     for k in M:
         axs[0].plot(D[k].delta_rel_max_mm, D[k].z_top_m, color=COL[k], lw=1.7, marker="o", ms=3.8, label=LAB[k])
         axs[1].plot(G[k].G_sec_MPa, G[k].z_m, color=COL[k], lw=1.7, marker="o", ms=3.8)
-    axs[0].plot(zz[1][1], zs, color="#404040", lw=1.6, ls="--",
-                label=f"Zeevaert, modo 1 (T = {zz[1][0]:.3f} s)".replace(".", ","))
-    axs[0].plot(zz[2][1], zs, color="#404040", lw=1.8, ls=":",
-                label=f"Zeevaert, modo 2 (T = {zz[2][0]:.3f} s)".replace(".", ","))
+    axs[0].plot(zz[2][1], zs, color="#404040", lw=1.8, ls="--",
+                label=f"Zeevaert, n = 2 (T = {zz[2][0]:.3f} s)".replace(".", ","))
     axs[1].plot([42.66, 42.66, 282.55, 282.55], [0, 15, 15, 30], color="#404040", lw=1.6, ls="--")
     eje_prof(axs[0], "Desplazamiento relativo\na la roca (mm)", primero=True, pad=34)
     eje_prof(axs[1], "Módulo de rigidez\nG (MPa)", pad=34)
-    for a, lim, st in zip(axs, [70, 300], [20, 100]):
+    for a, lim, st in zip(axs, [50, 300], [10, 100]):
         a.xaxis.set_major_formatter(com(0)); a.set_xlim(0, lim); a.xaxis.set_major_locator(MultipleLocator(st))
     fig.subplots_adjust(left=0.11, right=0.97, top=0.84, bottom=0.2, wspace=0.1)
     leyenda(fig, 2, 11.5); fig.savefig(FIG / "deepsoil_vs_zeevaert.png"); plt.close(fig)
@@ -124,7 +122,7 @@ def main():
     for k in M:
         ax.plot(S[k]["T"], S[k]["PSA_surface_g"], color=COL[k], lw=1.7, label=LAB[k])
     ax.plot(nsr["T_s"], nsr["Sa_NSR10_perfilD_g"], color="#404040", lw=2.2, ls="--", label="NSR-10, perfil D (superficie)")
-    ax.plot(nsr["T_s"], nsr["Sa_roca_E2_g"], color="#7F7F7F", lw=2.2, ls=":", label="Roca, PGA475 = 0,196 g (Entrega 2)")
+    ax.plot(nsr["T_s"], nsr["Sa_NSR10_roca_g"], color="#7F7F7F", lw=2.2, ls=":", label="NSR-10 en roca (Aa = 0,25)")
     ax.set_xlim(0, 2.5); ax.set_ylim(0, 3.5)
     ax.xaxis.set_major_locator(MultipleLocator(0.5)); ax.yaxis.set_major_locator(MultipleLocator(0.5))
     ax.xaxis.set_major_formatter(com(1)); ax.yaxis.set_major_formatter(com(1))

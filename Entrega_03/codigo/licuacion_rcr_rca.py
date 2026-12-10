@@ -59,13 +59,13 @@ def tabla():
         rca = 0.65 * d.tau_over_sigv.values / msf(mw)
         for zi, si, ra, rc in zip(z, s, rca, rcr(z)):
             filas.append([f"DEEPSOIL {k}", mw, round(msf(mw), 3), zi, si, ra, rc, rc / ra])
-    for n in (1, 2):
+    for n in (2,):
         Tn, T = zv.resolver(n)
         dl, tau = zv.perfil(T, 0.25, 1.3)
         z = np.arange(1, 31, dtype=float); s = sigma_ef(z)
         rca = 0.65 * np.abs(tau[1:31]) / s / msf(7.5)
         for zi, si, ra, rc in zip(z, s, rca, rcr(z)):
-            filas.append([f"Zeevaert modo {n}", 7.5, round(msf(7.5), 3), zi, si, ra, rc, rc / ra])
+            filas.append(["Zeevaert, n = 2", 7.5, round(msf(7.5), 3), zi, si, ra, rc, rc / ra])
     return pd.DataFrame(filas, columns=["metodo", "Mw", "MSF", "z_m", "sigma_v_eff_kPa", "RCA", "RCR", "FS"])
 
 
@@ -78,8 +78,8 @@ plt.rcParams.update({
     "xtick.major.size": 0, "ytick.major.size": 0, "legend.frameon": False,
     "savefig.dpi": 300, "savefig.bbox": "tight", "axes.unicode_minus": False, "figure.facecolor": "white"})
 COL = {"DEEPSOIL Iwate": "#1F4E79", "DEEPSOIL Northridge": "#C0504D", "DEEPSOIL Iquique": "#70AD47",
-       "Zeevaert modo 1": "#404040", "Zeevaert modo 2": "#404040"}
-LS = {"Zeevaert modo 1": "--", "Zeevaert modo 2": ":"}
+       "Zeevaert, n = 2": "#404040"}
+LS = {"Zeevaert, n = 2": "--"}
 
 
 def com(v, p):
