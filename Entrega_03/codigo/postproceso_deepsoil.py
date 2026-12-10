@@ -3,6 +3,7 @@
 Lee los Excel exportados desde DEEPSOIL (Results > Export Output to Excel) y
 genera, en datos/deepsoil/resultados/:
   <sismo>_perfil.csv                    PGA, deformacion maxima y tau_max/sigma'_v por capa
+  <sismo>_acelerograma_escalado.csv     acelerograma de entrada escalado a 0.25 g
   <sismo>_espectro_superficie.csv       Sa (5 %) en superficie
   <sismo>_espectro_entrada.csv          Sa (5 %) del movimiento de entrada
   <sismo>_desplazamiento_relativo.csv   desplazamiento maximo respecto a la roca (mm)
@@ -28,9 +29,9 @@ OUT = BASE / "deepsoil" / "resultados"
 
 # nombre del sismo -> (archivo Excel, Mw)
 SISMOS = {
-    "iwate": ("Iwate_SF0709.xlsx", 6.9),
-    "northridge": ("Northridge_SF14602.xlsx", 6.69),
-    "iquique": ("Iquique_SF10.xlsx", 8.2),
+    "iwate": ("Iwate_PGA025.xlsx", 6.9),
+    "northridge": ("Northridge_PGA025.xlsx", 6.69),
+    "iquique": ("Iquique_PGA025.xlsx", 8.2),
 }
 # 15 capas de arena de 1 m y 6 de arcilla de 2.5 m (la capa 22 es la roca)
 ESPESOR = np.array([1.0] * 15 + [2.5] * 6)
@@ -81,6 +82,15 @@ def main():
             "z_csr": df[12], "tau_over_sigv": df[13],
         })
         perfil.to_csv(OUT / f"{nombre}_perfil.csv", index=False)
+
+        # --- acelerograma de entrada (ya escalado en DEEPSOIL) ---
+        ta, aa = [], []
+        for fila in wb["Input Motion"].iter_rows(min_row=2, values_only=True):
+            if fila[0] is None:
+                break
+            ta.append(fila[0]); aa.append(fila[1])
+        pd.DataFrame({"t_s": ta, "a_g": aa}).to_csv(
+            OUT / f"{nombre}_acelerograma_escalado.csv", index=False)
 
         # --- espectros (periodo, PSA) ---
         t, s = leer_espectro(wb["Layer1"], 6, 7)
