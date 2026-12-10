@@ -2,7 +2,7 @@
 
 Perfil de suelo de 30 m en Neiva, apoyado sobre roca con el movimiento
 determinado en la Entrega 02 (PGA de 475 años en roca = 0.196 g; espectro de
-aceleración en roca con meseta de 0.481 g). El enunciado y los datos
+aceleración en roca con meseta de 0.481 g); para DEEPSOIL los tres registros se escalan a 0.25 g. El enunciado y los datos
 crudos del down hole están en `recursos/`.
 
 ## Puntos del enunciado
@@ -48,9 +48,9 @@ crudos del down hole están en `recursos/`.
   desplazamientos, módulo G y factor de seguridad). Los Excel completos de DEEPSOIL
   (decenas de MB) quedan en `datos/resultados/` y no se suben (`.gitignore`).
 - `codigo/postproceso_deepsoil.py` regenera los CSV desde esos Excel y `codigo/figuras_deepsoil.py`
-  dibuja las cuatro figuras de los puntos 5 a 7 (estilo de las gráficas de Excel); `zeevaert.py`,
-  `licuacion.py` y `nsr10_espectro.py` calculan el modal, la licuación con Zeevaert y el
-  espectro de la norma.
+  dibuja las figuras de los puntos 5 y 6 (estilo de las gráficas de Excel); `figuras_registros_y_resultados.py`
+  dibuja los registros escalados y los cuatro paneles de resultados; `licuacion_rcr_rca.py` calcula RCR, RCA y FS
+  de DEEPSOIL y Zeevaert; `zeevaert.py` y `nsr10_espectro.py` calculan el modal y el espectro de la norma.
 - `figuras/`: figuras del informe (las `*_excel.png` salen de los Excel).
 - `informe/`: informe en LaTeX (`entrega_03.tex`, se edita directamente) y su PDF.
 
@@ -95,16 +95,25 @@ crudos del down hole están en `recursos/`.
   6 de arcilla (2.5 m), nivel freático en superficie, 15 iteraciones, deformación efectiva
   0.65, sin presión de poros. Roca (semiespacio): Vs = 1000 m/s, 22 kN/m3, amortiguamiento 1 %;
   son valores supuestos, no hay ensayos bajo los 30 m. Detalle en `datos/deepsoil/entradas/`.
-- **Registros:** Iwate (factor 0.709, PGA roca 0.160 g), Northridge (1.4602, 0.221 g) e
-  Iquique (1.0, 0.363 g). El de Iquique es el de la estación Chusmiza (GO01, componente N-S,
-  ~180 km), no Limón Verde; el punto 4 del informe ya está corregido.
-- **Resultados:** PGA en superficie 0.38, 0.57 y 0.85 g; deformación máxima en la arena
-  (14.5 m) 0.23, 0.42 y 0.68 %; pico espectral en 0.53, 0.39 y 0.57 s. El espectro NSR-10
-  (perfil D, Fv = 1.9) queda por debajo entre 0.2 y 0.7 s. FS < 1 en la arena de 3.5 a
-  15 m con los tres registros.
-- **Por confirmar en el grupo:** (1) el factor de escala de Iquique (se usó 1.0) y el
-  espectro objetivo con el que se escalaron los otros dos; (2) Fv = 1.9 (interpolado en la
-  tabla A.2.4-4 de la NSR-10); (3) la convergencia de Iwate y Northridge en DEEPSOIL
-  (Results > Check Convergence); (4) compilar el PDF con biber, porque el de `informe/`
-  es de la versión anterior al punto 5.
-
+- **Registros:** los tres se escalaron en DEEPSOIL (pestaña Motions, Scale) a PGA de
+  0.25 g en roca (Aa de la NSR-10): Iwate (PGA original 0.160 g, factor 1.56), Northridge
+  (0.221 g, factor 1.13) e Iquique (0.363 g, factor 0.69). Quedan guardados como
+  `Iwate_NS_PGA025`, `Northridge_VAS000_PGA025` e `Iquique_GO01_PGA025`. El de Iquique es el de
+  la estación Chusmiza (GO01, componente N-S, ~180 km), no Limón Verde.
+- **Resultados (PGA roca 0.25 g):** PGA en superficie 0.52, 0.63 y 0.68 g (Iwate, Northridge,
+  Iquique); deformación máxima en la arena (14.5 m) 0.41, 0.49 y 0.44 %; pico espectral en
+  0.53, 0.39 y 0.57 s (1.86, 2.14 y 2.68 g). El espectro NSR-10 (perfil D, Fv = 1.9) queda por
+  debajo entre 0.1 y 0.7 s. Frecuencia de cada capa f = Vs/(4h): 37.5 Hz (arena) y 38.5 Hz (arcilla).
+- **Licuación (punto 7):** FS = RCR/RCA con RCA = 0.65 tau_max / (sigma'v MSF), MSF = 6.9 exp(-Mw/4) - 0.058
+  (el del profesor) y RCR = (c' + sigma'v tan phi')/sigma'v con los parámetros del triaxial CU
+  (arena phi' 18°, c' 0; arcilla phi' 1°, c' 69 kPa). Criterio: FS < 1 licúa, 1 a 1.2 marginal,
+  > 1.2 no licúa. FS < 1 en toda la arena con los tres registros (mínimos 0.53, 0.47 y 0.29);
+  en la arcilla FS de 1.25 a 1.29 con Iwate y Northridge y de 0.85 a 0.90 con Iquique.
+- **Para rehacer los resultados:** los Excel nuevos son `Iwate_PGA025.xlsx`,
+  `Northridge_PGA025.xlsx` e `Iquique_PGA025.xlsx` en `datos/resultados/` (Results > Export
+  Output to Excel, con todas las capas seleccionadas). Luego: `postproceso_deepsoil.py`,
+  `figuras_deepsoil.py`, `figuras_registros_y_resultados.py` y `licuacion_rcr_rca.py`.
+- **Por confirmar en el grupo:** (1) Fv = 1.9 (interpolado en la tabla A.2.4-4 de la NSR-10);
+  (2) los parámetros de la roca (Vs 1000 m/s, 22 kN/m3, 1 %), que son supuestos; (3) el criterio
+  de FS marginal entre 1 y 1.2 y el uso de Mw 7.5 con MSF = 1 en Zeevaert; (4) compilar el PDF
+  con biber, porque el de `informe/` es de la versión anterior.
